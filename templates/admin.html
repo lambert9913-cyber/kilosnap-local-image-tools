@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>KiloSnap Console</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-muted: #fafafc;
+      --text: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --green: #1d8a4e;
+      --green-bg: #eaf7ef;
+      --amber: #b25e09;
+      --amber-bg: #fff4e5;
+      --red: #d70015;
+      --red-bg: #ffebee;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Login Overlay */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.07);
+      text-align: center;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1d1d1f, #424245);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .login-card h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+    .login-card p { font-size: 13px; color: var(--text-secondary); margin: 6px 0 22px; }
+    .input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-dark { background: #1d1d1f; color: #fff; }
+    .btn-dark:hover { background: #333336; }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-ghost:hover { background: #f0f0f3; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-danger { background: var(--red-bg); color: var(--red); }
+    .btn-danger:hover { background: #ffd7dc; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .err-msg { color: var(--red); font-size: 13px; margin-top: 10px; min-height: 18px; }
+
+    /* Shell */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 245, 247, 0.85);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .top-title { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-green { background: var(--green-bg); color: var(--green); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+    .pill-red { background: var(--red-bg); color: var(--red); }
+    .pill-muted { background: #ececef; color: var(--text-secondary); }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 8px; }
+    .kpi-value { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 12px; color: var(--text-secondary); margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+    /* Two-column Analytics Row */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 960px) { .split-grid { grid-template-columns: 1fr; } }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .section-title { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+    .section-sub { font-size: 12px; color: var(--text-secondary); }
+
+    /* Mini Bar Chart */
+    .chart-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 170px;
+      padding: 12px 4px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .bar-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+    .bar-pair {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+    }
+    .bar {
+      width: 44%;
+      min-height: 3px;
+      border-radius: 4px 4px 1px 1px;
+      transition: height 0.25s ease;
+    }
+    .bar-uv { background: #1d1d1f; }
+    .bar-img { background: var(--accent); }
+    .bar-label { font-size: 10px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .chart-legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-top: 10px; }
+    .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    th {
+      text-align: left;
+      padding: 10px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-muted); }
+    .num { text-align: right; }
+    .mono { font-family: var(--mono); font-size: 12.5px; }
+
+    /* Key Factory Toolbar */
+    .factory-bar {
+      display: grid;
+      grid-template-columns: 110px 1fr 110px auto auto auto;
+      gap: 10px;
+      align-items: end;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 900px) { .factory-bar { grid-template-columns: 1fr 1fr; } }
+    .field label { display: block; font-size: 11px; font-weight: 600; color: var(--text-secondary); margin-bottom: 5px; }
+
+    .generated-box {
+      display: none;
+      margin-bottom: 16px;
+      background: #f0f7ff;
+      border: 1px solid rgba(0, 113, 227, 0.25);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .generated-box textarea {
+      width: 100%;
+      height: 110px;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-family: var(--mono);
+      font-size: 12px;
+      resize: vertical;
+      background: #fff;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1d1d1f;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Login View -->
+  <div id="loginView" class="login-wrap {% if is_authed %}hidden{% endif %}">
+    <div class="login-card">
+      <div class="brand-mark">KS</div>
+      <h1>KiloSnap Console</h1>
+      <p>Private Operations &amp; Gumroad Key Factory</p>
+      <form id="loginForm">
+        <input id="passwordInput" class="input" type="password" placeholder="Enter admin password" autocomplete="current-password" required />
+        <button id="loginBtn" class="btn btn-dark" type="submit" style="width:100%;margin-top:12px;">Sign In</button>
+        <div id="loginError" class="err-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dashboardView" class="{% if not is_authed %}hidden{% endif %}">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="top-left">
+          <div class="brand-mark" style="width:32px;height:32px;font-size:13px;border-radius:9px;margin:0;">KS</div>
+          <div>
+            <div class="top-title">KiloSnap Ops Console</div>
+          </div>
+          {% if gumroad_fallback_enabled %}
+            <span class="pill pill-green">Gumroad API Fallback: ON</span>
+          {% else %}
+            <span class="pill pill-muted">Gumroad API Fallback: OFF (Local Pool Only)</span>
+          {% endif %}
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a href="{{ site_url }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="text-decoration:none;">Open Site ↗</a>
+          <button id="refreshBtn" class="btn btn-ghost btn-sm" type="button">Refresh</button>
+          <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KPI Cards -->
+      <section class="kpi-grid">
+        <div class="card">
+          <div class="kpi-label">Unique Visitors (UV)</div>
+          <div class="kpi-row">
+            <div id="kpiTotalUv" class="kpi-value">—</div>
+            <span id="kpiTodayUv" class="pill pill-green">+0 today</span>
+          </div>
+          <div id="kpiPvSub" class="kpi-sub">Total PV: — (+0 today)</div>
+        </div>
+
+        <div class="card">
+          <div class="kpi-label">Images Processed</div>
+          <div class="kpi-row">
+            <div id="kpiTotalImg" class="kpi-value">—</div>
+            <span id="kpiTodayImg" class="pill pill-green">+0 today</span>
+          </div>
+          <div id="kpiBatchSub" class="kpi-sub">Batches: — (+0 today)</div>
+        </div>
+
+        <div class="card">
+          <div class="kpi-label">Pro Keys Activated</div>
+          <div class="kpi-row">
+            <div id="kpiActKeys" class="kpi-value">—</div>
+            <span id="kpiTodayAct" class="pill pill-green">+0 today</span>
+          </div>
+          <div id="kpiConvSub" class="kpi-sub">Devices: — · Est. Conv: —%</div>
+        </div>
+
+        <div class="card">
+          <div class="kpi-label">Unexported Key Stock</div>
+          <div class="kpi-row">
+            <div id="kpiUnexported" class="kpi-value">—</div>
+            <span id="kpiStockBadge" class="pill pill-muted">Ready for Gumroad</span>
+          </div>
+          <div id="kpiKeysSub" class="kpi-sub">Total Pool: — · API Synced: —</div>
+        </div>
+      </section>
+
+      <!-- 14-Day Trend + SEO Landing Page Leaderboard -->
+      <section class="split-grid">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <div class="section-title">14-Day Traffic &amp; Output Trend</div>
+              <div class="section-sub">UTC daily unique visitors vs. local images compressed</div>
+            </div>
+          </div>
+          <div id="trendChart" class="chart-wrap"></div>
+          <div class="chart-legend">
+            <span><i class="dot" style="background:#1d1d1f;"></i>Daily UV</span>
+            <span><i class="dot" style="background:#0071e3;"></i>Images Processed</span>
+          </div>
+          <div class="table-wrap" style="margin-top:14px;max-height:210px;overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th class="num">PV</th>
+                  <th class="num">UV</th>
+                  <th class="num">Images</th>
+                  <th class="num">Pro Act.</th>
+                </tr>
+              </thead>
+              <tbody id="trendTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <div class="section-title">SEO Landing Page Leaderboard</div>
+              <div class="section-sub">Identify highest-converting long-tail keywords</div>
+            </div>
+          </div>
+          <div class="table-wrap" style="max-height:420px;overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Route</th>
+                  <th class="num">PV</th>
+                  <th class="num">UV</th>
+                  <th class="num">Images</th>
+                  <th class="num">Today Img</th>
+                </tr>
+              </thead>
+              <tbody id="pageRankBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gumroad License Key Factory -->
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <div class="section-title">Gumroad License Key Factory &amp; Device Support</div>
+            <div class="section-sub">Generate unambiguous keys, export 1-per-line .txt for Gumroad, and manage buyer device limits</div>
+          </div>
+        </div>
+
+        <div class="factory-bar">
+          <div class="field">
+            <label for="genCount">Quantity</label>
+            <input id="genCount" class="input" type="number" min="1" max="1000" value="100" />
+          </div>
+          <div class="field">
+            <label for="genNote">Batch Note</label>
+            <input id="genNote" class="input" type="text" placeholder="e.g. Gumroad Launch Batch #1" />
+          </div>
+          <div class="field">
+            <label for="genDevices">Max Devices</label>
+            <input id="genDevices" class="input" type="number" min="1" max="20" value="{{ default_max_devices }}" />
+          </div>
+          <button id="genBtn" class="btn btn-primary" type="button">+ Generate Keys</button>
+          <button id="exportBtn" class="btn btn-dark" type="button">Export Unexported (.txt)</button>
+          <button id="copyUnexportedBtn" class="btn btn-ghost" type="button">Copy Unexported</button>
+        </div>
+
+        <div id="generatedBox" class="generated-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong id="generatedTitle" style="font-size:13px;">Generated Keys</strong>
+            <div style="display:flex;gap:6px;">
+              <button id="copyGeneratedBtn" class="btn btn-primary btn-sm" type="button">Copy All</button>
+              <button id="closeGeneratedBtn" class="btn btn-ghost btn-sm" type="button">Close</button>
+            </div>
+          </div>
+          <textarea id="generatedText" readonly></textarea>
+        </div>
+
+        <div class="filter-bar">
+          <div class="tabs" id="filterTabs">
+            <button class="tab-btn active" data-filter="all" type="button">All Keys</button>
+            <button class="tab-btn" data-filter="unexported" type="button">Unexported</button>
+            <button class="tab-btn" data-filter="activated" type="button">Activated</button>
+            <button class="tab-btn" data-filter="gumroad" type="button">Gumroad API</button>
+            <button class="tab-btn" data-filter="revoked" type="button">Revoked</button>
+          </div>
+          <input id="keySearch" class="input" type="search" placeholder="Search key, batch note, or email..." style="max-width:280px;padding:8px 12px;" />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>License Key</th>
+                <th>Source</th>
+                <th>Batch / Buyer</th>
+                <th>Stock</th>
+                <th>Devices</th>
+                <th>Status</th>
+                <th>First Activated</th>
+                <th class="num">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="keysTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const ADMIN_PATH = {{ admin_path | tojson }};
+    let currentFilter = "all";
+    let searchTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString("en-US");
+    }
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    async function apiFetch(subPath, options = {}) {
+      const res = await fetch(`${ADMIN_PATH}${subPath}`, {
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options,
+      });
+      if (res.status === 401 && subPath !== "/api/login") {
+        $("dashboardView").classList.add("hidden");
+        $("loginView").classList.remove("hidden");
+        throw new Error("Session expired");
+      }
+      return res;
+    }
+
+    // Login
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").textContent = "";
+      $("loginBtn").disabled = true;
+      try {
+        const res = await apiFetch("/api/login", {
+          method: "POST",
+          body: JSON.stringify({ password: $("passwordInput").value }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          $("loginError").textContent = data.error || "Login failed.";
+          return;
+        }
+        $("passwordInput").value = "";
+        $("loginView").classList.add("hidden");
+        $("dashboardView").classList.remove("hidden");
+        await refreshAll();
+      } catch (err) {
+        $("loginError").textContent = "Network error.";
+      } finally {
+        $("loginBtn").disabled = false;
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", async () => {
+      await apiFetch("/api/logout", { method: "POST" });
+      $("dashboardView").classList.add("hidden");
+      $("loginView").classList.remove("hidden");
+    });
+
+    $("refreshBtn").addEventListener("click", () => {
+      refreshAll().then(() => showToast("Dashboard refreshed"));
+    });
+
+    // Overview Loader
+    async function loadOverview() {
+      const res = await apiFetch("/api/overview");
+      const data = await res.json();
+      const k = data.kpis;
+
+      $("kpiTotalUv").textContent = fmtNum(k.total_uv);
+      $("kpiTodayUv").textContent = `+${fmtNum(k.today_uv)} today`;
+      $("kpiPvSub").textContent = `Total PV: ${fmtNum(k.total_pv)} (+${fmtNum(k.today_pv)} today)`;
+
+      $("kpiTotalImg").textContent = fmtNum(k.total_images);
+      $("kpiTodayImg").textContent = `+${fmtNum(k.today_images)} today`;
+      $("kpiBatchSub").textContent = `Batches: ${fmtNum(k.total_batches)} (+${fmtNum(k.today_batches)} today)`;
+
+      $("kpiActKeys").textContent = fmtNum(k.activated_keys);
+      $("kpiTodayAct").textContent = `+${fmtNum(k.today_activated_keys)} today`;
+      $("kpiConvSub").textContent = `Bound Devices: ${fmtNum(k.total_devices)} · Est. Conv: ${k.conversion_rate}%`;
+
+      $("kpiUnexported").textContent = fmtNum(k.unexported_keys);
+      $("kpiKeysSub").textContent = `Total Pool: ${fmtNum(k.total_keys)} · API Synced: ${fmtNum(k.gumroad_api_keys)}`;
+      const stockBadge = $("kpiStockBadge");
+      if (k.unexported_keys === 0) {
+        stockBadge.className = "pill pill-amber";
+        stockBadge.textContent = "Generate New Batch";
+      } else {
+        stockBadge.className = "pill pill-green";
+        stockBadge.textContent = "Ready for Gumroad";
+      }
+
+      // Render 14-day bar chart
+      const trend = data.trend_14d || [];
+      const maxUv = Math.max(1, ...trend.map((d) => d.uv));
+      const maxImg = Math.max(1, ...trend.map((d) => d.images));
+      $("trendChart").innerHTML = trend.map((d) => {
+        const uvH = Math.max(3, Math.round((d.uv / maxUv) * 100));
+        const imgH = Math.max(3, Math.round((d.images / maxImg) * 100));
+        const tip = `${d.date} | UV: ${d.uv} | Images: ${d.images} | Pro: ${d.activations}`;
+        return `
+          <div class="bar-col" title="${esc(tip)}">
+            <div class="bar-pair">
+              <div class="bar bar-uv" style="height:${uvH}%"></div>
+              <div class="bar bar-img" style="height:${imgH}%"></div>
+            </div>
+            <div class="bar-label">${esc(d.label.slice(3))}</div>
+          </div>`;
+      }).join("");
+
+      $("trendTableBody").innerHTML = [...trend].reverse().map((d) => `
+        <tr>
+          <td class="mono">${esc(d.date)}</td>
+          <td class="num">${fmtNum(d.pv)}</td>
+          <td class="num"><strong>${fmtNum(d.uv)}</strong></td>
+          <td class="num">${fmtNum(d.images)}</td>
+          <td class="num">${d.activations > 0 ? `<span class="pill pill-green">${d.activations}</span>` : "0"}</td>
+        </tr>`).join("");
+
+      // SEO Leaderboard
+      $("pageRankBody").innerHTML = (data.page_ranking || []).map((p) => `
+        <tr>
+          <td class="mono"><a href="${esc(p.page_path)}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">${esc(p.page_path)}</a></td>
+          <td class="num">${fmtNum(p.total_pv)}</td>
+          <td class="num">${fmtNum(p.total_uv)}</td>
+          <td class="num"><strong>${fmtNum(p.total_images)}</strong></td>
+          <td class="num">${p.today_images > 0 ? `+${fmtNum(p.today_images)}` : "0"}</td>
+        </tr>`).join("");
+    }
+
+    // Keys List Loader
+    async function loadKeys() {
+      const q = encodeURIComponent($("keySearch").value.trim());
+      const res = await apiFetch(`/api/keys?filter=${encodeURIComponent(currentFilter)}&q=${q}&limit=150`);
+      const data = await res.json();
+      const items = data.items || [];
+
+      if (!items.length) {
+        $("keysTableBody").innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-secondary);padding:28px;">No license keys match this filter.</td></tr>`;
+        return;
+      }
+
+      $("keysTableBody").innerHTML = items.map((k) => {
+        const srcBadge = k.source === "gumroad_api"
+          ? `<span class="pill pill-green">Gumroad API</span>`
+          : `<span class="pill pill-muted">Local Pool</span>`;
+        const expBadge = k.exported
+          ? `<span class="pill pill-muted">Exported</span>`
+          : `<span class="pill pill-amber">Unexported</span>`;
+        const statusBadge = k.status === "active"
+          ? `<span class="pill pill-green">Active</span>`
+          : `<span class="pill pill-red">Revoked</span>`;
+        const devColor = k.devices_used >= k.max_devices ? "color:var(--amber);font-weight:700;" : "";
+        const noteText = k.buyer_email ? `${k.batch_note} (${k.buyer_email})` : (k.batch_note || "—");
+        const actDate = k.first_activated_at ? k.first_activated_at.slice(0, 10) : "—";
+        const toggleLabel = k.status === "active" ? "Revoke" : "Restore";
+        const toggleCls = k.status === "active" ? "btn-danger" : "btn-ghost";
+
+        return `
+          <tr>
+            <td class="mono" style="font-weight:600;">${esc(k.license_key)}</td>
+            <td>${srcBadge}</td>
+            <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(noteText)}">${esc(noteText)}</td>
+            <td>${expBadge}</td>
+            <td style="${devColor}">${k.devices_used} / ${k.max_devices}</td>
+            <td>${statusBadge}</td>
+            <td class="mono" style="color:var(--text-secondary);">${esc(actDate)}</td>
+            <td class="num" style="white-space:nowrap;">
+              <button class="btn btn-ghost btn-sm" onclick="resetDevices('${esc(k.license_key)}')" ${k.devices_used === 0 ? "disabled" : ""}>Reset Devices</button>
+              <button class="btn ${toggleCls} btn-sm" onclick="toggleStatus('${esc(k.license_key)}')">${toggleLabel}</button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    // Generate Keys
+    $("genBtn").addEventListener("click", async () => {
+      const count = parseInt($("genCount").value, 10) || 100;
+      const batch_note = $("genNote").value.trim();
+      const max_devices = parseInt($("genDevices").value, 10) || 2;
+      $("genBtn").disabled = true;
+      try {
+        const res = await apiFetch("/api/keys/generate", {
+          method: "POST",
+          body: JSON.stringify({ count, batch_note, max_devices }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast("Failed to generate keys");
+          return;
+        }
+        $("generatedTitle").textContent = `Generated ${data.count} new keys (${data.batch_note}, max ${data.max_devices} devices each)`;
+        $("generatedText").value = data.keys.join("\n");
+        $("generatedBox").style.display = "block";
+        showToast(`Generated ${data.count} keys!`);
+        await refreshAll();
+      } finally {
+        $("genBtn").disabled = false;
+      }
+    });
+
+    // Export Unexported Keys (.txt download & marks exported)
+    $("exportBtn").addEventListener("click", async () => {
+      const res = await apiFetch("/api/keys/export?scope=unexported&mark_exported=true", { headers: {} });
+      const text = await res.text();
+      const exportedCount = parseInt(res.headers.get("X-Exported-Count") || "0", 10);
+      if (!exportedCount || !text.trim()) {
+        showToast("No unexported keys available. Generate a new batch first.");
+        return;
+      }
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `kilosnap-gumroad-keys-${exportedCount}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${exportedCount} keys for Gumroad!`);
+      await refreshAll();
+    });
+
+    // Copy Unexported directly to clipboard (marks exported so no double-upload)
+    $("copyUnexportedBtn").addEventListener("click", async () => {
+      const res = await apiFetch("/api/keys/export?scope=unexported&mark_exported=true", { headers: {} });
+      const text = await res.text();
+      const exportedCount = parseInt(res.headers.get("X-Exported-Count") || "0", 10);
+      if (!exportedCount || !text.trim()) {
+        showToast("No unexported keys available.");
+        return;
+      }
+      await navigator.clipboard.writeText(text.trim());
+      showToast(`Copied ${exportedCount} keys & marked exported!`);
+      await refreshAll();
+    });
+
+    $("copyGeneratedBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText($("generatedText").value.trim());
+      showToast("Copied generated keys to clipboard");
+    });
+
+    $("closeGeneratedBtn").addEventListener("click", () => {
+      $("generatedBox").style.display = "none";
+    });
+
+    window.resetDevices = async function(key) {
+      if (!confirm(`Clear all bound devices for ${key}? The buyer will be able to re-activate on up to their max device quota.`)) return;
+      const res = await apiFetch(`/api/keys/${encodeURIComponent(key)}/reset-devices`, { method: "POST" });
+      if (res.ok) {
+        showToast(`Devices reset for ${key}`);
+        await refreshAll();
+      }
+    };
+
+    window.toggleStatus = async function(key) {
+      const res = await apiFetch(`/api/keys/${encodeURIComponent(key)}/toggle-status`, { method: "POST" });
+      if (res.ok) {
+        const d = await res.json();
+        showToast(`${key} is now ${d.status}`);
+        await refreshAll();
+      }
+    };
+
+    // Filters & Search
+    $("filterTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      loadKeys();
+    });
+
+    $("keySearch").addEventListener("input", () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(loadKeys, 220);
+    });
+
+    async function refreshAll() {
+      await Promise.all([loadOverview(), loadKeys()]);
+    }
+
+    if (!$("dashboardView").classList.contains("hidden")) {
+      refreshAll();
+    }
+  </script>
+</body>
+</html>

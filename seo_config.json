@@ -1,0 +1,924 @@
+{
+  "site": {
+    "name": "KiloSnap",
+    "domain": "kilosnap.com",
+    "tagline": "100% Local All-in-One Image Compressor, Resizer, PDF Merger & Privacy Workbench",
+    "price_usd": "9.90",
+    "free_batch_limit": 10,
+    "free_pdf_limit": 5,
+    "default_max_devices": 2,
+    "support_email": "support@kilosnap.com"
+  },
+  "home": {
+    "slug": "",
+    "path": "/",
+    "priority": "1.0",
+    "category": "Home",
+    "title": "KiloSnap — Exact KB Image Compressor, Resizer & PDF Merger (100% Local)",
+    "meta_description": "Compress images to exact KB (50KB, 100KB, 200KB), resize to exact pixels (600x600), merge JPG/HEIC to PDF, strip GPS EXIF, and batch watermark 100% locally in your browser.",
+    "badge": "100% On-Device • Zero Uploads • Complete Privacy",
+    "h1": "Compress, Resize & Convert Images — 100% Privately.",
+    "subtitle": "Hit exact KB & pixel limits, merge photos into PDF, strip hidden GPS metadata, and bulk convert HEIC/PNG/WebP directly in your browser. Your files never leave your device.",
+    "drop_hint": "Drop JPG, PNG, WebP, or iPhone HEIC photos here",
+    "preset": {
+      "mode": "exact_kb",
+      "target_kb": 150,
+      "quality": 85,
+      "output_format": "jpg",
+      "bg_color": "#FFFFFF",
+      "max_width": null,
+      "resize_preset": "original",
+      "exact_w": null,
+      "exact_h": null,
+      "crop_mode": "crop",
+      "open_drawer": null
+    },
+    "highlights": [
+      "100% Browser-Local Privacy: Zero cloud uploads—safe for passports, visas, invoices, and unreleased work.",
+      "Exact KB + Exact Pixels: Binary-search compression hits 50KB/100KB caps and exact 600×600px specs automatically.",
+      "All-in-One Toolkit: Convert HEIC/WebP/PNG, merge photos to PDF, strip GPS EXIF, watermark, and batch rename."
+    ],
+    "use_case_heading": "One Lightweight Local Workbench Instead of Five Subscription Apps",
+    "use_case_body": "Whether you are shrinking a passport photo to 600×600px under 50KB, merging 20 iPhone invoice photos into a single PDF, stripping GPS location data before listing an item online, or optimizing a Shopify catalog, you shouldn't have to upload private files to ad-heavy servers or pay $12/month. KiloSnap runs every operation natively inside your browser tab at hardware speed—free for everyday batches, with a single $9.90 lifetime Pro unlock for heavy workflows.",
+    "faqs": [
+      {
+        "q": "Are my images and PDFs really never uploaded to a server?",
+        "a": "Never. Decoding, resizing, exact KB compression, EXIF/GPS stripping, watermarking, ZIP archiving, and PDF merging all execute strictly inside your browser's local memory. You can even turn off your internet after loading the page and KiloSnap keeps working."
+      },
+      {
+        "q": "How does Exact KB + Exact Pixel sizing work together?",
+        "a": "When you specify exact dimensions (like 600×600px for a passport or visa portal) alongside a target KB limit (like 50KB), KiloSnap smartly crops to the exact pixel dimensions without stretching, then binary-searches image quality to fit safely under your KB cap."
+      },
+      {
+        "q": "What is included in Free vs. KiloSnap Pro ($9.90 Lifetime)?",
+        "a": "Free includes up to 10 images per batch, exact KB & pixel resizing, HEIC/WebP/PNG conversion, GPS/EXIF privacy stripping, corner text watermarks, and merging up to 5 images into a PDF—with zero watermarks and unlimited daily runs. A one-time $9.90 Pro license unlocks unlimited 100+ bulk batches, unlimited PDF pages, tiled anti-theft & custom PNG logo watermarks, and batch sequential renaming forever."
+      },
+      {
+        "q": "Does KiloSnap remove hidden GPS location data from iPhone and Android photos?",
+        "a": "Yes. Every image processed through KiloSnap automatically has sensitive EXIF camera data and GPS coordinates stripped, and displays a live Privacy Shield badge confirming what metadata was wiped."
+      }
+    ]
+  },
+  "pages": [
+    {
+      "slug": "compress-image-to-100kb",
+      "path": "/compress-image-to-100kb",
+      "priority": "0.9",
+      "category": "Exact Size & ID",
+      "nav_label": "Compress to 100KB",
+      "title": "Compress Image to 100KB Online — Exact Size, 100% Private | KiloSnap",
+      "meta_description": "Shrink JPG, PNG, WebP, or HEIC photos to under 100KB with maximum sharpness. 100% local browser compression—no uploads, instant batch ZIP download.",
+      "badge": "Target Preset: Under 100KB • 100% Browser Local",
+      "h1": "Compress Images to 100KB Without Losing Sharpness",
+      "subtitle": "Automatically hits the sub-100KB sweet spot for web uploads, job portals, and fast websites—processed entirely on your device.",
+      "drop_hint": "Drop images to compress strictly under 100KB automatically",
+      "preset": {
+        "mode": "exact_kb",
+        "target_kb": 100,
+        "quality": 82,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": null
+      },
+      "highlights": [
+        "Smart 98KB Safety Margin: Targets safely beneath 100KB so strict upload validators never reject your file.",
+        "EXIF & GPS Stripping: Automatically removes bloated camera metadata and GPS tags to preserve more clarity.",
+        "Instant White-Fill for PNGs: Transparent cutouts convert cleanly into sub-100KB white-background JPGs."
+      ],
+      "use_case_heading": "The Gold Standard for Fast Web Pages & Strict Upload Portals",
+      "use_case_body": "100KB is the universal ceiling for fast-loading product grids, job application portals, university forms, and email newsletters. Instead of exporting five times in Photoshop to guess the file size, KiloSnap's binary-search engine calculates the highest-clarity encoding under 100KB in milliseconds—all locally without exposing files to cloud servers.",
+      "faqs": [
+        {
+          "q": "Will the compressed file always be strictly under 100KB?",
+          "a": "Yes. KiloSnap applies a 2% safety margin (targeting ~98KB) so operating-system size rounding never causes a strict portal to reject your upload."
+        },
+        {
+          "q": "Can I compress a 5MB iPhone HEIC photo down to 100KB?",
+          "a": "Yes. Drop your .HEIC file directly—KiloSnap decodes it locally, fixes orientation, strips GPS metadata, and scales intelligently if needed to keep details sharp under 100KB."
+        },
+        {
+          "q": "Can I keep a transparent background under 100KB?",
+          "a": "Switch Output to WebP. WebP preserves full alpha transparency while compressing cleanly beneath 100KB."
+        }
+      ]
+    },
+    {
+      "slug": "compress-image-to-50kb",
+      "path": "/compress-image-to-50kb",
+      "priority": "0.9",
+      "category": "Exact Size & ID",
+      "nav_label": "Compress to 50KB",
+      "title": "Compress Image to 50KB Online — Passport, Visa & Form Ready | KiloSnap",
+      "meta_description": "Reduce photo size to under 50KB locally in your browser. Ideal for passport photos, visa applications, ID cards, and exam portals with 100% privacy.",
+      "badge": "Target Preset: Under 50KB • Zero Cloud Uploads",
+      "h1": "Compress Photos to 50KB — Safe for IDs & Visas",
+      "subtitle": "Never upload your passport, headshot, or signature scan to a stranger's server. Shrink photos reliably under 50KB directly inside your browser.",
+      "drop_hint": "Drop ID photos, signatures, or documents to compress under 50KB privately",
+      "preset": {
+        "mode": "exact_kb",
+        "target_kb": 50,
+        "quality": 78,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": null
+      },
+      "highlights": [
+        "Absolute Privacy for Sensitive Docs: Passport, visa, and ID photos stay 100% on your own device.",
+        "Auto-Orientation & GPS Wipe: Fixes rotated phone shots and removes hidden GPS location metadata.",
+        "Optional Exact Pixels: Open More Tools to lock exact 600×600px or custom dimensions alongside 50KB."
+      ],
+      "use_case_heading": "Why You Should Never Use Cloud Compressors for ID & Visa Photos",
+      "use_case_body": "Government visa portals, exam registrations, and HR onboarding forms routinely enforce strict 50KB JPG limits. Uploading personal identity photos or handwritten signatures to cloud converters carries unnecessary privacy risk. KiloSnap runs every calculation locally in memory, strips EXIF/GPS tags, and outputs a clean sub-50KB JPG immediately.",
+      "faqs": [
+        {
+          "q": "Is KiloSnap safe for passport photos and driver's license scans?",
+          "a": "Yes. Because KiloSnap runs 100% locally inside your browser tab, your files are never transmitted across the internet or stored on any server."
+        },
+        {
+          "q": "Can I also set exact 600×600 pixels while compressing to 50KB?",
+          "a": "Yes. Click '+ More Tools' and select Passport 600×600 or enter any custom width and height—KiloSnap locks the exact pixel dimensions while hitting under 50KB."
+        },
+        {
+          "q": "What if my original file is a PNG or iPhone HEIC?",
+          "a": "Drop it straight in. KiloSnap decodes HEIC and PNG locally and outputs a portal-compliant JPG under 50KB."
+        }
+      ]
+    },
+    {
+      "slug": "passport-photo-resizer",
+      "path": "/passport-photo-resizer",
+      "priority": "0.9",
+      "category": "Exact Size & ID",
+      "nav_label": "Passport Photo Resizer",
+      "title": "Passport & Visa Photo Resizer (600×600px Under 240KB / 50KB) | KiloSnap",
+      "meta_description": "Resize and compress US passport, visa, DV lottery, and ID photos to exact 600×600 pixels under 240KB or 50KB privately in your browser. Zero server uploads.",
+      "badge": "Exact 600×600px + KB Lock • 100% Private",
+      "h1": "Passport & Visa Photo Resizer — Exact 600×600px & KB",
+      "subtitle": "Meet strict government portal rules (exact 600×600 pixels + file size under 240KB or 50KB) without ever uploading your face or ID to a remote server.",
+      "drop_hint": "Drop your headshot to smart-crop to exact 600×600px & compress privately",
+      "preset": {
+        "mode": "exact_kb",
+        "target_kb": 200,
+        "quality": 85,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": null,
+        "resize_preset": "600x600",
+        "exact_w": 600,
+        "exact_h": 600,
+        "crop_mode": "crop",
+        "open_drawer": "resize"
+      },
+      "highlights": [
+        "Dual Pixel + KB Lock: Guarantees exact 600×600px output while fitting strictly beneath your KB limit.",
+        "Smart Center Crop (Zero Stretching): Automatically crops rectangular phone photos to a clean 1:1 square.",
+        "Private & EXIF-Clean: Your passport photo never leaves your computer and hidden phone GPS data is wiped."
+      ],
+      "use_case_heading": "Built for US Visa (DS-160), DV Lottery, UK Passport & Exam Portals",
+      "use_case_body": "Official immigration and passport portals reject photos for the smallest mismatch—whether it is 601×600 pixels, 245KB instead of 240KB, or a raw iPhone HEIC file. KiloSnap locks your exact pixel dimensions (defaulting to 600×600px, customizable to any W×H) and simultaneously runs binary-search JPG compression so your submission passes validation on the first try.",
+      "faqs": [
+        {
+          "q": "Does US Visa (DS-160) require 600×600px and under 240KB?",
+          "a": "Yes, US Department of State digital visa guidelines specify a square 600×600px to 1200×1200px JPEG under 240KB. This page pre-configures 600×600px and 200KB JPG automatically, and you can adjust to 50KB or 100KB for other portals."
+        },
+        {
+          "q": "Will Smart Crop distort or stretch my face?",
+          "a": "Never. Smart Crop preserves your natural aspect ratio and crops evenly from the center. If you prefer white margins instead of cropping, switch to 'Fit (Pad)'."
+        },
+        {
+          "q": "Can I use a photo taken directly on my iPhone?",
+          "a": "Yes. Drop the iPhone HEIC or JPG straight in—KiloSnap converts it to standard sRGB JPG, fixes rotation, and strips GPS metadata locally."
+        }
+      ]
+    },
+    {
+      "slug": "resize-image-to-600x600",
+      "path": "/resize-image-to-600x600",
+      "priority": "0.8",
+      "category": "Exact Size & ID",
+      "nav_label": "Resize to 600×600px",
+      "title": "Resize Image to 600×600 Pixels Online — Exact Square Crop | KiloSnap",
+      "meta_description": "Resize any JPG, PNG, WebP, or HEIC image to exact 600×600 pixels without stretching. Smart crop or white padding, optional exact KB cap, 100% browser local.",
+      "badge": "Exact Dimensions: 600×600px • Smart Crop or Pad",
+      "h1": "Resize Images to Exact 600×600 Pixels Instantly",
+      "subtitle": "Convert rectangular photos into crisp 600×600px squares for visas, profile avatars, thumbnails, and marketplace icons—with optional KB size limits.",
+      "drop_hint": "Drop photos to resize cleanly to exact 600×600 pixels",
+      "preset": {
+        "mode": "exact_kb",
+        "target_kb": 100,
+        "quality": 86,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": null,
+        "resize_preset": "600x600",
+        "exact_w": 600,
+        "exact_h": 600,
+        "crop_mode": "crop",
+        "open_drawer": "resize"
+      },
+      "highlights": [
+        "Zero Aspect-Ratio Distortion: Choose Smart Crop (center fill) or Fit (clean white/black borders).",
+        "Pixel + KB in One Step: Optionally cap your 600×600px output at 50KB, 100KB, or 200KB simultaneously.",
+        "Batch Square Conversion: Resize 10 photos free per batch or 100+ with Pro and download as one ZIP."
+      ],
+      "use_case_heading": "Exact Square Dimensions Without Opening Heavy Editing Software",
+      "use_case_body": "From government visa uploads and HR profile avatars to podcast covers and square catalog thumbnails, hitting an exact 600×600px square shouldn't require Photoshop. KiloSnap crops or pads your images cleanly inside your browser at native speed with zero server uploads.",
+      "faqs": [
+        {
+          "q": "What is the difference between Smart Crop and Fit (Pad)?",
+          "a": "Smart Crop fills the entire 600×600px frame by trimming excess edges from the center. Fit (Pad) keeps 100% of your original image visible inside 600×600px and fills any remaining margin with white or black."
+        },
+        {
+          "q": "Can I change 600×600 to another custom pixel size?",
+          "a": "Yes. Simply type any custom width and height into the Resize & Crop inputs right above the dropzone."
+        },
+        {
+          "q": "Will Exact KB compression ever shrink my 600×600px dimensions?",
+          "a": "No. When exact pixel dimensions are locked, KiloSnap keeps the output strictly at 600×600px and adjusts encoding quality to hit your KB target."
+        }
+      ]
+    },
+    {
+      "slug": "compress-image-to-200kb",
+      "path": "/compress-image-to-200kb",
+      "priority": "0.8",
+      "category": "Exact Size & ID",
+      "nav_label": "Compress to 200KB",
+      "title": "Compress Image to 200KB Online — Crisp Web & Store Photos | KiloSnap",
+      "meta_description": "Compress high-resolution photos to 200KB locally in seconds. Perfect for ecommerce hero banners, blog featured images, and fast page loads.",
+      "badge": "Target Preset: Under 200KB • High Visual Fidelity",
+      "h1": "Compress Images to 200KB for Fast Websites & Stores",
+      "subtitle": "Hit Google Core Web Vitals targets without sacrificing photo texture. Batch compress large photography to under 200KB locally.",
+      "drop_hint": "Drop product or blog photos to compress cleanly under 200KB",
+      "preset": {
+        "mode": "exact_kb",
+        "target_kb": 200,
+        "quality": 85,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": null
+      },
+      "highlights": [
+        "Ideal for Hero & Product Cards: Keeps fine fabric, jewelry, and packaging detail sharp under 200KB.",
+        "Instant Before/After Savings: Inspect exact original vs. compressed KB sizes side by side.",
+        "Batch Export to ZIP: Process entire collections and download everything in a single click."
+      ],
+      "use_case_heading": "The Sweet Spot Between Retina Clarity and Page Speed",
+      "use_case_body": "SEO audits and performance specialists consistently recommend keeping full-width content and product gallery images under 200KB. At 200KB, modern JPG and WebP encodings preserve rich color depth and sharp typography while ensuring your Largest Contentful Paint (LCP) loads almost instantaneously on mobile.",
+      "faqs": [
+        {
+          "q": "Should I use JPG or WebP for a 200KB target?",
+          "a": "Choose WebP if your platform supports it (Shopify, WordPress, Webflow, Wix)—it delivers roughly 25–30% sharper detail at 200KB. Choose JPG for universal compatibility."
+        },
+        {
+          "q": "Will a 150KB image be inflated up to 200KB?",
+          "a": "Never. If your photo is already well under 200KB at high quality, KiloSnap keeps it lean without artificial bloat."
+        },
+        {
+          "q": "How many images can I compress to 200KB at once?",
+          "a": "Free batches handle up to 10 images at a time indefinitely. KiloSnap Pro ($9.90 once) removes the batch cap completely."
+        }
+      ]
+    },
+    {
+      "slug": "compress-image-to-500kb",
+      "path": "/compress-image-to-500kb",
+      "priority": "0.8",
+      "category": "Exact Size & ID",
+      "nav_label": "Compress to 500KB",
+      "title": "Compress Image to 500KB Online — High-Res Photography | KiloSnap",
+      "meta_description": "Shrink large 4K and DSLR photos to under 500KB without visible quality loss. 100% browser-based local processing for portfolios, real estate, and decks.",
+      "badge": "Target Preset: Under 500KB • Near-Lossless Look",
+      "h1": "Compress High-Res Photos to 500KB Locally",
+      "subtitle": "Turn heavy 8MB DSLR and 4K shots into crisp sub-500KB assets ready for zoomable galleries, real estate MLS, and pitch decks.",
+      "drop_hint": "Drop large 4K or DSLR images to cap neatly under 500KB",
+      "preset": {
+        "mode": "exact_kb",
+        "target_kb": 500,
+        "quality": 88,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": null
+      },
+      "highlights": [
+        "Zoom-Ready Clarity: Retains fine grain and sharp edges ideal for photography portfolios.",
+        "No 10MB Upload Delays: Compresses massive camera files locally without waiting on upstream bandwidth.",
+        "Crash-Free Queue Engine: Processes heavy 4K images in controlled memory pools so your browser stays smooth."
+      ],
+      "use_case_heading": "Built for Real Estate Listings, Lookbooks & Pitch Decks",
+      "use_case_body": "When preparing MLS property galleries, PowerPoint decks, or client lookbooks, 10MB raw camera exports make files unshareable—yet aggressive compression ruins lighting gradients. Capping each photo cleanly at 500KB trims over 90% of file weight while remaining virtually indistinguishable from the original.",
+      "faqs": [
+        {
+          "q": "Can my browser handle 4K DSLR photos without crashing?",
+          "a": "Yes. KiloSnap uses a memory-managed concurrency pool that processes large files in controlled batches and releases decoded bitmaps immediately after each photo."
+        },
+        {
+          "q": "Does KiloSnap add any watermark to 500KB exports?",
+          "a": "Zero watermarks—ever, on both Free and Pro plans (unless you intentionally enable your own custom watermark)."
+        },
+        {
+          "q": "Can I also cap maximum pixel width alongside 500KB?",
+          "a": "Yes. Choose a Max Width preset or open More Tools for exact pixel dimensions."
+        }
+      ]
+    },
+    {
+      "slug": "jpg-to-pdf",
+      "path": "/jpg-to-pdf",
+      "priority": "0.9",
+      "category": "PDF, Privacy & Creators",
+      "nav_label": "JPG to PDF Merger",
+      "title": "JPG to PDF Converter — Merge Photos to Size-Controlled PDF Locally | KiloSnap",
+      "meta_description": "Combine JPG, PNG, WebP, and iPhone HEIC photos into one clean PDF directly in your browser. Reorder pages, control PDF file size, 100% private with zero uploads.",
+      "badge": "Zero-Upload PDF Merger • Control Page KB & Order",
+      "h1": "Combine Photos to PDF — 100% Private & Size-Controlled",
+      "subtitle": "Merge receipts, homework, resumes, contracts, and scans into a single lightweight PDF right inside your browser—with drag-order controls and exact KB compression per page.",
+      "drop_hint": "Drop JPG, PNG, or HEIC pages here to merge into a single PDF locally",
+      "preset": {
+        "mode": "exact_kb",
+        "target_kb": 250,
+        "quality": 84,
+        "output_format": "pdf",
+        "bg_color": "#FFFFFF",
+        "max_width": 1920
+      },
+      "highlights": [
+        "Private Document Safety: Tax receipts, IDs, and signed contracts never touch a cloud PDF server.",
+        "Hit Strict PDF Size Limits: Cap each page at 150KB–250KB so your final multi-page PDF stays under 2MB.",
+        "Instant Page Reordering: Reorder pages up/down in one click and export a clean multi-page PDF in milliseconds."
+      ],
+      "use_case_heading": "Merge Scans, Homework & Invoices Without Monthly PDF Subscriptions",
+      "use_case_body": "Students submitting handwritten assignments, job seekers combining certificates, and office teams compiling receipts routinely hit paywalls or upload sensitive documents to third-party PDF sites. KiloSnap builds a standards-compliant PDF directly in your browser memory—letting you reorder pages and control per-page KB so your final PDF never exceeds portal upload limits.",
+      "faqs": [
+        {
+          "q": "How many photos can I merge into one PDF?",
+          "a": "Free users can merge up to 5 pages per PDF with unlimited daily runs and zero watermarks. Unlock KiloSnap Pro ($9.90 one-time) to merge 50+ pages into a single PDF forever."
+        },
+        {
+          "q": "How do I keep my merged PDF under 2MB?",
+          "a": "Use Exact KB mode! For example, if you are merging 10 pages and need the PDF under 2MB, set Exact KB to 180KB per page—the resulting PDF will land cleanly around 1.8MB."
+        },
+        {
+          "q": "Can I mix iPhone HEIC photos and PNG screenshots in the same PDF?",
+          "a": "Yes. Drop mixed JPG, PNG, WebP, and HEIC files together, arrange their order, and click Merge & Download .PDF."
+        }
+      ]
+    },
+    {
+      "slug": "heic-to-pdf",
+      "path": "/heic-to-pdf",
+      "priority": "0.9",
+      "category": "PDF, Privacy & Creators",
+      "nav_label": "HEIC to PDF",
+      "title": "HEIC to PDF Converter — Combine iPhone Photos to PDF Privately | KiloSnap",
+      "meta_description": "Convert Apple iPhone HEIC photos into a single lightweight PDF locally in your browser. Ideal for expense receipts, school assignments, and document scans.",
+      "badge": "iPhone HEIC → Multi-Page PDF • Zero Uploads",
+      "h1": "Convert iPhone HEIC Photos to PDF Locally",
+      "subtitle": "Turn Apple .HEIC camera scans, receipts, and notes into a crisp, universal PDF document without uploading personal iPhone photos to the cloud.",
+      "drop_hint": "Drop iPhone .HEIC photos here to combine into one clean PDF",
+      "preset": {
+        "mode": "exact_kb",
+        "target_kb": 250,
+        "quality": 85,
+        "output_format": "pdf",
+        "bg_color": "#FFFFFF",
+        "max_width": 1920
+      },
+      "highlights": [
+        "Built for iPhone Document Scans: Decodes Apple HEIC locally in Chrome, Edge, Firefox, or Safari.",
+        "Auto-Rotation & GPS Removal: Fixes portrait orientation and wipes hidden camera GPS tags before building the PDF.",
+        "Lightweight Email-Ready Output: Compresses 4MB iPhone shots into crisp, shareable PDF pages."
+      ],
+      "use_case_heading": "The Fastest Way to Turn iPhone Camera Shots Into a Clean PDF",
+      "use_case_body": "Snapping photos of receipts, textbook pages, or signed agreements on an iPhone produces heavy .HEIC files that many office and school portals cannot open. KiloSnap decodes your HEIC files locally on your device, compresses each page cleanly, lets you arrange the sequence, and outputs a universal PDF in seconds.",
+      "faqs": [
+        {
+          "q": "Does HEIC to PDF work on Windows PCs?",
+          "a": "Yes. Even if Windows lacks HEIC codecs, KiloSnap loads its local WebAssembly decoder inside Chrome or Edge to convert your iPhone HEIC photos straight into a PDF."
+        },
+        {
+          "q": "Are my receipts or personal scans uploaded anywhere?",
+          "a": "Never. Everything runs 100% locally in your browser tab."
+        },
+        {
+          "q": "How many HEIC pages can I combine into one PDF?",
+          "a": "Up to 5 pages per PDF on the Free plan, or unlimited pages with a one-time $9.90 Pro license."
+        }
+      ]
+    },
+    {
+      "slug": "remove-exif-metadata",
+      "path": "/remove-exif-metadata",
+      "priority": "0.9",
+      "category": "PDF, Privacy & Creators",
+      "nav_label": "Remove EXIF & GPS",
+      "title": "Remove EXIF & GPS Metadata From Photos Online — 100% Local | KiloSnap",
+      "meta_description": "Strip hidden GPS location coordinates, camera model, and timestamps from iPhone and Android photos privately in your browser. Zero server uploads.",
+      "badge": "Privacy Shield • Wipe Hidden GPS & Camera EXIF",
+      "h1": "Remove Hidden GPS & EXIF Metadata From Photos Privately",
+      "subtitle": "Before posting photos on marketplaces, forums, or social media, wipe embedded home GPS coordinates, device serials, and timestamps—100% on your own device.",
+      "drop_hint": "Drop photos to inspect & strip hidden GPS and EXIF metadata locally",
+      "preset": {
+        "mode": "quality",
+        "target_kb": 300,
+        "quality": 92,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": null,
+        "open_drawer": "rename"
+      },
+      "highlights": [
+        "Live GPS & EXIF Detection: Instantly flags when embedded GPS coordinates or camera EXIF tags are wiped.",
+        "True Zero-Upload Scrubbing: Never upload a geotagged photo to an online server just to remove its location.",
+        "High-Fidelity Clean Export: Defaults to 92% crisp visual quality while stripping all hidden metadata."
+      ],
+      "use_case_heading": "Protect Your Home Location Before Sharing Photos Online",
+      "use_case_body": "Modern smartphones embed exact latitude/longitude GPS coordinates, camera model, lens info, and capture timestamps inside every JPG and HEIC file. Uploading those photos to classifieds (Craigslist, Facebook Marketplace), forums, or client portals can inadvertently reveal your home or workplace. KiloSnap strips all hidden EXIF and GPS headers locally in memory and confirms removal with a live Privacy Shield badge.",
+      "faqs": [
+        {
+          "q": "Does KiloSnap really strip GPS coordinates?",
+          "a": "Yes. By decoding the raw pixels onto a fresh local canvas and re-encoding cleanly, 100% of EXIF, GPS, IPTC, and XMP metadata blocks are permanently discarded."
+        },
+        {
+          "q": "Why shouldn't I use a cloud EXIF remover?",
+          "a": "Uploading a photo that contains your home GPS location to an unknown server defeats the purpose of privacy. KiloSnap scrubs metadata completely offline inside your browser."
+        },
+        {
+          "q": "Will removing EXIF rotate my vertical phone photos sideways?",
+          "a": "No. KiloSnap reads the EXIF orientation first, bakes the upright orientation into the pixels, and then removes the EXIF metadata."
+        }
+      ]
+    },
+    {
+      "slug": "add-watermark-to-photos-bulk",
+      "path": "/add-watermark-to-photos-bulk",
+      "priority": "0.9",
+      "category": "PDF, Privacy & Creators",
+      "nav_label": "Bulk Photo Watermark",
+      "title": "Add Watermark to Photos in Bulk — Text, Tiled & PNG Logo | KiloSnap",
+      "meta_description": "Batch watermark photos locally with corner text, full-screen diagonal anti-theft patterns, or your own transparent PNG logo. Zero uploads, instant ZIP export.",
+      "badge": "Creator Protection • Text, Diagonal Tile & Logo PNG",
+      "h1": "Add Watermarks to Photos in Bulk — 100% Locally",
+      "subtitle": "Protect photography proofs, design drafts, real estate listings, and social posts with crisp text, full-screen diagonal watermarks, or your transparent PNG logo.",
+      "drop_hint": "Drop photos to watermark & export cleanly in seconds",
+      "preset": {
+        "mode": "quality",
+        "target_kb": 300,
+        "quality": 88,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": null,
+        "wm_mode": "corner",
+        "wm_text": "© KiloSnap",
+        "open_drawer": "watermark"
+      },
+      "highlights": [
+        "Three Watermark Styles: Clean corner text (Free), full-screen diagonal anti-theft tile (Pro), or custom PNG logo (Pro).",
+        "Zero Cloud Exposure: Keep unreleased client proofs and original high-res shoots strictly on your laptop.",
+        "Watermark + Compress Together: Add your brand mark and resize/compress to web-ready ZIP in one pass."
+      ],
+      "use_case_heading": "Fast, Private Batch Watermarking for Photographers, Designers & Agents",
+      "use_case_body": "Sending unwatermarked proofs or property photos invites unauthorized reposting, while opening Lightroom or Photoshop just to stamp 30 images wastes time. KiloSnap stamps crisp, legible watermarks across your entire batch in seconds inside your browser—with customizable opacity, size, and instant ZIP download.",
+      "faqs": [
+        {
+          "q": "Which watermark features are free vs. Pro?",
+          "a": "Corner text watermarks are completely free (up to 10 images per batch). Full-screen diagonal anti-theft watermarks, custom transparent PNG logo watermarks, and 100+ bulk batches unlock forever with KiloSnap Pro ($9.90 once)."
+        },
+        {
+          "q": "Will my text watermark be readable on both bright and dark photos?",
+          "a": "Yes. KiloSnap applies a subtle adaptive shadow behind text watermarks so your brand name stays crisp across bright skies and dark shadows alike."
+        },
+        {
+          "q": "Can I adjust watermark opacity and re-apply without re-uploading?",
+          "a": "Yes. Tweak the opacity slider or text anytime and click 'Apply Settings' to re-render your entire batch locally in a split second."
+        }
+      ]
+    },
+    {
+      "slug": "instagram-4x5-crop",
+      "path": "/instagram-4x5-crop",
+      "priority": "0.8",
+      "category": "PDF, Privacy & Creators",
+      "nav_label": "Instagram 4:5 Crop",
+      "title": "Instagram 4:5 Portrait Cropper & Batch Resizer (1080×1350) | KiloSnap",
+      "meta_description": "Batch crop photos to Instagram's optimal 4:5 vertical ratio (1080×1350px) without stretching or losing quality. 100% local browser processing.",
+      "badge": "Social Preset: 4:5 Portrait (1080×1350px)",
+      "h1": "Batch Crop Photos to Instagram 4:5 Portrait (1080×1350)",
+      "subtitle": "Maximize feed screen space on Instagram and LinkedIn carousels. Smart-crop or white-pad entire photo sets to crisp 4:5 vertical framing locally.",
+      "drop_hint": "Drop photos to smart-crop into Instagram 4:5 (1080×1350px) locally",
+      "preset": {
+        "mode": "quality",
+        "target_kb": 300,
+        "quality": 90,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": null,
+        "resize_preset": "1080x1350",
+        "exact_w": 1080,
+        "exact_h": 1350,
+        "crop_mode": "crop",
+        "open_drawer": "resize"
+      },
+      "highlights": [
+        "Exact 1080×1350px Output: Matches Instagram's sharpest native portrait resolution to avoid platform re-compression.",
+        "Smart Crop or Aesthetic White Borders: Switch between edge-to-edge 4:5 crop or gallery-style white padding.",
+        "Switch to 9:16 Stories Anytime: One-click ratio presets for 1:1, 4:5, 9:16 Stories/Reels, and 16:9 YouTube."
+      ],
+      "use_case_heading": "Why Creators Export Carousels at Exact 1080×1350px Before Posting",
+      "use_case_body": "Instagram's 4:5 vertical format takes up maximum vertical space in mobile feeds, boosting engagement—and uploading exact 1080×1350px JPGs prevents Instagram's aggressive server-side downscaler from softening your photos. KiloSnap crops entire 10-slide carousels cleanly in seconds on your device.",
+      "faqs": [
+        {
+          "q": "What if I want white borders instead of cropping my landscape photo?",
+          "a": "Click 'Fit (Pad)' in the Resize & Crop drawer. KiloSnap will center your full photo inside a clean 1080×1350px white (or black) frame."
+        },
+        {
+          "q": "Can I also crop for Instagram Stories or TikTok (9:16)?",
+          "a": "Yes. Just click the 'Story 9:16' preset chip right in the Resize & Crop bar."
+        },
+        {
+          "q": "Does this work with iPhone HEIC photos?",
+          "a": "Yes—drop HEIC files straight from your iPhone or Mac and get ready-to-post 4:5 JPGs."
+        }
+      ]
+    },
+    {
+      "slug": "bulk-rename-images",
+      "path": "/bulk-rename-images",
+      "priority": "0.8",
+      "category": "PDF, Privacy & Creators",
+      "nav_label": "Bulk Rename Images",
+      "title": "Bulk Rename Images Online — Custom Prefix & Numbering ZIP | KiloSnap",
+      "meta_description": "Batch rename dozens or hundreds of messy IMG_4821 photos into clean sequential filenames (e.g. Project-001.jpg) and export as a tidy ZIP locally.",
+      "badge": "Clean Delivery • Prefix + Sequential Numbering",
+      "h1": "Bulk Rename & Organize Photos Into a Clean ZIP",
+      "subtitle": "Turn messy camera filenames like IMG_9284.HEIC into professional sequences like Client-Shoot-001.jpg—while converting and compressing in the same pass.",
+      "drop_hint": "Drop photos to batch rename, convert, and package into a tidy ZIP",
+      "preset": {
+        "mode": "quality",
+        "target_kb": 250,
+        "quality": 88,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": null,
+        "open_drawer": "rename"
+      },
+      "highlights": [
+        "Custom Prefix & Zero-Padding: Format cleanly as Invoice-001.jpg, Listing-01.webp, or Portfolio-001.jpg.",
+        "Rename + Convert + Compress: Fix messy filenames, convert HEIC to JPG, and cap KB in one step.",
+        "Instant STORE-Mode ZIP: Packages 100+ renamed files into a ready-to-send ZIP archive in under a second."
+      ],
+      "use_case_heading": "Deliver Client Galleries, Invoices & Product Catalogs Professionally",
+      "use_case_body": "Sending a folder full of random camera IDs like IMG_4921.HEIC and Screenshot 2026-04-12.png slows down clients, accountants, and store admins. With KiloSnap Pro's batch sequential renamer, you set a prefix and starting number once, and download a neatly ordered, consistently formatted ZIP archive—100% locally.",
+      "faqs": [
+        {
+          "q": "Is bulk sequential renaming part of KiloSnap Pro?",
+          "a": "Yes. Custom prefix & sequential numbering is included in the one-time $9.90 Pro lifetime license alongside 100+ bulk batches, unlimited PDF merging, and tiled/logo watermarks."
+        },
+        {
+          "q": "Can I choose the starting number (e.g., start at 10)?",
+          "a": "Yes. Set any prefix, starting number, and zero-padding width (01, 001, or 0001) and preview the exact output filename live."
+        },
+        {
+          "q": "Are my original files on disk modified?",
+          "a": "No. Your original files stay untouched—KiloSnap exports freshly named copies into your downloaded ZIP."
+        }
+      ]
+    },
+    {
+      "slug": "bulk-image-compressor",
+      "path": "/bulk-image-compressor",
+      "priority": "0.9",
+      "category": "Converters & Bulk",
+      "nav_label": "Bulk Image Compressor",
+      "title": "Bulk Image Compressor — Compress 100+ Photos Locally to ZIP | KiloSnap",
+      "meta_description": "Batch compress dozens or hundreds of JPG, PNG, WebP, and HEIC images directly in your browser and download as one instant ZIP. Zero cloud upload queues.",
+      "badge": "Batch Engine • Concurrency Pool & Instant ZIP",
+      "h1": "Bulk Image Compressor Built for 100+ Photos",
+      "subtitle": "Skip upload progress bars and server timeouts. Process entire folders locally at native hardware speed and export a ready-to-upload ZIP archive.",
+      "drop_hint": "Drag an entire batch of photos here for high-speed local compression",
+      "preset": {
+        "mode": "quality",
+        "target_kb": 200,
+        "quality": 82,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": null
+      },
+      "highlights": [
+        "Zero Upload Bottleneck: Compressing 100 photos locally is up to 10x faster than uploading to a remote server.",
+        "Ultra-Fast STORE ZIP Export: Packages already-compressed images into a ZIP archive in under a second.",
+        "One-Time $9.90 Pro Unlock: No monthly subscriptions—pay once to unlock unlimited bulk drops forever."
+      ],
+      "use_case_heading": "Engineered for High-Volume Photo Folders & Everyday Speed",
+      "use_case_body": "Most online image compressors limit you to 20 files, throttle speeds, or lock bulk downloads behind $15/month subscriptions. KiloSnap runs directly on your Mac or PC hardware using a smart concurrency pool that prevents tab crashes even with 100+ 4K photos. Free users get 10 images per batch indefinitely; Pro unlocks unlimited bulk size for $9.90 once.",
+      "faqs": [
+        {
+          "q": "Why is local bulk compression faster than cloud tools?",
+          "a": "Cloud tools require uploading hundreds of megabytes over your internet connection, waiting in a shared server queue, and downloading everything back. KiloSnap skips the entire network round-trip."
+        },
+        {
+          "q": "Will dropping 100 4K images freeze my browser?",
+          "a": "No. KiloSnap automatically throttles active workers (2–4 parallel on desktop, 1 stream on mobile) and explicitly recycles image memory after each photo finishes."
+        },
+        {
+          "q": "Can I mix HEIC, PNG, and WebP files in the same bulk batch?",
+          "a": "Yes. Drop mixed formats together and unify them into a clean JPG, WebP, or PDF in one pass."
+        }
+      ]
+    },
+    {
+      "slug": "heic-to-jpg",
+      "path": "/heic-to-jpg",
+      "priority": "0.9",
+      "category": "Converters & Bulk",
+      "nav_label": "HEIC to JPG",
+      "title": "HEIC to JPG Converter — 100% Private iPhone Photo Converter | KiloSnap",
+      "meta_description": "Convert Apple iPhone HEIC photos to universal JPG locally in your browser. Your private camera roll never touches a server. Bulk convert & compress to ZIP.",
+      "badge": "Apple iPhone HEIC • Zero Camera Roll Uploads",
+      "h1": "Convert iPhone HEIC to JPG — 100% On-Device",
+      "subtitle": "Turn Apple .HEIC files into universally accepted JPGs for Windows, email, job portals, and marketplaces—without uploading personal photos to the cloud.",
+      "drop_hint": "Drop .HEIC or .HEIF iPhone photos here to convert to JPG locally",
+      "preset": {
+        "mode": "quality",
+        "target_kb": 200,
+        "quality": 88,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": null
+      },
+      "highlights": [
+        "Private Camera Roll Protection: Personal iPhone photos are decoded locally via on-demand WebAssembly.",
+        "Instant Compatibility: Fixes 'Unsupported File Format' errors on Windows, Etsy, Amazon, and office apps.",
+        "Convert + Strip GPS + Compress: Optionally toggle Exact KB mode or PDF output in one click."
+      ],
+      "use_case_heading": "The Safest Way to Convert iPhone HEIC Photos on Windows & Mac",
+      "use_case_body": "Modern iPhones shoot in Apple's HEIC format by default, which still fails on many Windows apps, upload forms, and marketplaces. KiloSnap loads a lightweight on-device HEIC decoder right inside Chrome, Edge, Firefox, or Safari—converting your photos privately into crisp JPGs with zero server transfers.",
+      "faqs": [
+        {
+          "q": "Does HEIC to JPG work in Chrome and Edge on Windows?",
+          "a": "Yes. When you drop a .HEIC file in Chrome, Edge, or Firefox, KiloSnap automatically loads its local WebAssembly HEIC decoder directly in your browser—no desktop app needed."
+        },
+        {
+          "q": "Does converting HEIC to JPG remove my photo's GPS location?",
+          "a": "Yes. Re-encoding locally naturally strips sensitive EXIF GPS coordinates and device metadata while keeping the photo upright."
+        },
+        {
+          "q": "Can I convert 50 iPhone photos from HEIC to JPG at once?",
+          "a": "Free batches convert up to 10 HEIC files at a time. With a one-time $9.90 Pro license, you can drop 50 or 100+ HEIC shots and download them all in one ZIP."
+        }
+      ]
+    },
+    {
+      "slug": "webp-to-jpg",
+      "path": "/webp-to-jpg",
+      "priority": "0.8",
+      "category": "Converters & Bulk",
+      "nav_label": "WebP to JPG",
+      "title": "WebP to JPG Converter — Fast Bulk Local Conversion | KiloSnap",
+      "meta_description": "Convert WebP images to standard JPG instantly in your browser. Zero uploads, preserves high visual quality, and supports exact KB size caps.",
+      "badge": "Universal JPG Output • Instant Local Decode",
+      "h1": "Convert WebP to JPG Instantly in Your Browser",
+      "subtitle": "Turn downloaded .webp files into standard JPGs that open cleanly in PowerPoint, Word, Photoshop, email newsletters, and upload forms.",
+      "drop_hint": "Drop .WebP files here to convert to standard JPG immediately",
+      "preset": {
+        "mode": "quality",
+        "target_kb": 200,
+        "quality": 88,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": null
+      },
+      "highlights": [
+        "Millisecond Native Decoding: Uses your browser's built-in WebP engine for near-instant bulk conversion.",
+        "Clean White Background Fill: Transparent WebP stickers or cutouts automatically get a crisp white JPG backdrop.",
+        "Exact KB & PDF Ready: Switch to Exact KB or PDF output anytime in one click."
+      ],
+      "use_case_heading": "Fix Incompatible WebP Downloads in One Drag & Drop",
+      "use_case_body": "Saving images from modern websites frequently gives you .webp files that older desktop editors, print shops, PowerPoint templates, and portals still reject. KiloSnap converts single or bulk WebP images into universally compatible JPG files directly on your machine in a fraction of a second.",
+      "faqs": [
+        {
+          "q": "What happens if my WebP image has a transparent background?",
+          "a": "Because JPG does not support transparency, KiloSnap fills transparent regions cleanly with pure white by default (or black if you select dark fill)."
+        },
+        {
+          "q": "Will converting WebP to JPG reduce sharpness?",
+          "a": "KiloSnap defaults to crisp 88% JPG quality on this page, preserving fine detail and accurate colors."
+        },
+        {
+          "q": "Are my converted WebP files stored anywhere online?",
+          "a": "No. Everything runs strictly inside your browser's local memory."
+        }
+      ]
+    },
+    {
+      "slug": "png-to-jpg",
+      "path": "/png-to-jpg",
+      "priority": "0.8",
+      "category": "Converters & Bulk",
+      "nav_label": "PNG to JPG",
+      "title": "PNG to JPG Converter — Auto White Background & Size Cut | KiloSnap",
+      "meta_description": "Convert heavy PNG screenshots and transparent cutouts to lightweight white-background JPGs locally. Cut file sizes by up to 85%.",
+      "badge": "Auto White Backdrop • Cut File Weight up to 85%",
+      "h1": "Convert PNG to JPG with Clean White Backgrounds",
+      "subtitle": "Shrink bloated multi-megabyte PNG screenshots and transparent cutouts into fast, clean white-background JPGs in seconds.",
+      "drop_hint": "Drop .PNG files here to convert to white-background JPG locally",
+      "preset": {
+        "mode": "quality",
+        "target_kb": 150,
+        "quality": 88,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": null
+      },
+      "highlights": [
+        "No Ugly Black Backgrounds: Transparent PNG areas automatically composite onto crisp #FFFFFF white.",
+        "Dramatic Size Reduction: Typical PNG screenshots shrink by 70–85% as high-quality JPGs.",
+        "Optional Dark Backdrop: Need black backgrounds for dark mockups? Toggle fill color in one click."
+      ],
+      "use_case_heading": "Clean White Backgrounds & Fast Sharing for Everyday Screenshots",
+      "use_case_body": "macOS screenshots and design exports from Figma or Canva often save as heavy 3MB–5MB PNG files. Converting them to JPG cuts file weight by up to 85% while painting a clean pure-white background beneath any transparent cutout—all locally in your browser.",
+      "faqs": [
+        {
+          "q": "Why do transparent PNGs turn black in some JPG converters?",
+          "a": "A raw canvas defaults to transparent black pixels (rgba 0,0,0,0), which turn solid black when alpha is dropped. KiloSnap explicitly paints a pure white (or selectable black) layer underneath before encoding."
+        },
+        {
+          "q": "Can I convert PNG to JPG and cap it at 100KB at the same time?",
+          "a": "Yes. Toggle 'Exact KB' mode and enter 100KB—KiloSnap handles white-background compositing and binary-search compression in a single pass."
+        },
+        {
+          "q": "What if I actually want to keep the transparent background?",
+          "a": "Switch Output from JPG to WebP. WebP preserves full alpha transparency while shrinking heavy PNG files by over 70%."
+        }
+      ]
+    },
+    {
+      "slug": "jpg-to-webp",
+      "path": "/jpg-to-webp",
+      "priority": "0.8",
+      "category": "Converters & Bulk",
+      "nav_label": "JPG to WebP",
+      "title": "JPG to WebP Converter — Next-Gen SEO Image Optimizer | KiloSnap",
+      "meta_description": "Bulk convert JPG images to next-gen WebP format directly in your browser. Cut page weight by 30%+ and pass Google PageSpeed Insights.",
+      "badge": "Next-Gen WebP • Boost Google Core Web Vitals",
+      "h1": "Convert JPG to WebP for Faster Websites & Better SEO",
+      "subtitle": "Satisfy Google PageSpeed's 'Serve images in next-gen formats' recommendation in seconds—bulk convert JPG libraries to WebP locally.",
+      "drop_hint": "Drop .JPG or .JPEG photos here to convert to lightweight WebP",
+      "preset": {
+        "mode": "quality",
+        "target_kb": 120,
+        "quality": 82,
+        "output_format": "webp",
+        "bg_color": "#FFFFFF",
+        "max_width": null
+      },
+      "highlights": [
+        "25–35% Smaller Than JPG: Same visual crispness at dramatically lower mobile bandwidth.",
+        "Pass PageSpeed Diagnostics: Eliminate Google Lighthouse 'next-gen formats' warnings instantly.",
+        "Exact KB Mode Compatible: Combine WebP efficiency with hard KB size ceilings."
+      ],
+      "use_case_heading": "Why WebP Is Essential for Modern Websites, Blogs & Stores",
+      "use_case_body": "WebP is natively supported by over 97% of global browsers, as well as WordPress, Shopify, Webflow, and Notion. Converting your JPG libraries to WebP cuts transfer size by roughly a third—directly improving mobile Largest Contentful Paint (LCP) and search rankings.",
+      "faqs": [
+        {
+          "q": "Does WebP work on Safari and iPhones?",
+          "a": "Yes. Apple added full WebP support in Safari 14 and iOS 14 years ago, so WebP displays natively across virtually all modern devices."
+        },
+        {
+          "q": "What quality setting is best when converting JPG to WebP?",
+          "a": "80% to 84% WebP quality is the industry sweet spot—visually indistinguishable from high-res JPGs while delivering substantial byte savings."
+        },
+        {
+          "q": "Can I convert an entire folder of JPGs to WebP at once?",
+          "a": "Yes. Drop up to 10 images free per batch, or unlock unlimited batch drops with a $9.90 one-time Pro key."
+        }
+      ]
+    },
+    {
+      "slug": "png-to-webp",
+      "path": "/png-to-webp",
+      "priority": "0.8",
+      "category": "Converters & Bulk",
+      "nav_label": "PNG to WebP",
+      "title": "PNG to WebP Converter — Keep Transparency, 70% Smaller | KiloSnap",
+      "meta_description": "Convert transparent PNG graphics, UI icons, and logos to lightweight WebP locally. Preserve crisp alpha transparency while shrinking size to exact KB.",
+      "badge": "Alpha Transparency Preserved • Exact KB Capable",
+      "h1": "Convert PNG to WebP — Keep Transparency, Slash Size",
+      "subtitle": "Keep smooth transparent edges on logos, UI assets, and cutouts while shrinking bloated PNG files by 65–80%—even to an exact KB target.",
+      "drop_hint": "Drop transparent .PNG files here to convert to alpha-preserving WebP",
+      "preset": {
+        "mode": "exact_kb",
+        "target_kb": 150,
+        "quality": 84,
+        "output_format": "webp",
+        "bg_color": "transparent",
+        "max_width": null
+      },
+      "highlights": [
+        "True Alpha Channel Preserved: Transparent shadows, glass effects, and cutout edges remain intact.",
+        "Exact KB for Transparent Images: Unlike lossless PNG, WebP lets KiloSnap hit exact KB targets cleanly.",
+        "Zero Server Uploads: Ideal for confidential client logos, brand kits, and unreleased UI mockups."
+      ],
+      "use_case_heading": "The Smartest Way to Compress Transparent PNGs to Exact KB",
+      "use_case_body": "Standard PNG is a lossless format that ignores quality sliders, which is why transparent cutouts routinely bloat to 2MB–5MB. Converting those PNGs to WebP preserves full 8-bit alpha transparency while unlocking KiloSnap's exact KB compression engine—cutting file size by up to 80%.",
+      "faqs": [
+        {
+          "q": "Will my transparent PNG background stay transparent in WebP?",
+          "a": "Yes! Transparency is preserved by default in WebP output so logos, stickers, and isolated objects drop cleanly onto any colored webpage."
+        },
+        {
+          "q": "How much smaller is WebP compared to PNG?",
+          "a": "For rich photography cutouts and UI screenshots with transparency, WebP is routinely 65% to 80% smaller than the original PNG."
+        },
+        {
+          "q": "Can I upload WebP transparent graphics to Shopify and WordPress?",
+          "a": "Yes. Both Shopify and WordPress natively accept transparent WebP files."
+        }
+      ]
+    },
+    {
+      "slug": "shopify-image-optimizer",
+      "path": "/shopify-image-optimizer",
+      "priority": "0.9",
+      "category": "Converters & Bulk",
+      "nav_label": "Shopify Optimizer",
+      "title": "Shopify Image Optimizer — Bulk Compress Product Photos Locally | KiloSnap",
+      "meta_description": "Optimize Shopify product photos before uploading. Bulk compress to under 200KB WebP or white-background JPG locally—no monthly Shopify app fees.",
+      "badge": "Built for Shopify Merchants • $0 Monthly App Fees",
+      "h1": "Shopify Image Optimizer Without Monthly App Subscriptions",
+      "subtitle": "Pre-optimize product catalogs to crisp sub-200KB WebP or JPG before uploading to Shopify Admin—keep your storefront fast and your theme clean.",
+      "drop_hint": "Drop Shopify product shots to optimize under 200KB WebP locally",
+      "preset": {
+        "mode": "exact_kb",
+        "target_kb": 200,
+        "quality": 84,
+        "output_format": "webp",
+        "bg_color": "#FFFFFF",
+        "max_width": 2048
+      },
+      "highlights": [
+        "Shopify 2048px Best Practice: Automatically caps oversized 6000px shots to crisp 2048px zoom-ready width.",
+        "Eliminate Monthly App Bloat: Stop paying $19–$49/mo for Shopify image apps that inject extra theme scripts.",
+        "Protect Unreleased Products: Pre-launch product shoots stay 100% private on your laptop."
+      ],
+      "use_case_heading": "Why Top Shopify Stores Optimize Photos Before Upload",
+      "use_case_body": "Installing third-party Shopify image optimizer apps often costs $20+/month and leaves leftover Liquid code in your theme. Pre-optimizing your catalog locally with KiloSnap caps dimensions at Shopify's recommended 2048px standard and locks file weight under 200KB—delivering instant mobile collection loads for $9.90 once.",
+      "faqs": [
+        {
+          "q": "What is the best image size and weight for Shopify product pages?",
+          "a": "Shopify recommends 2048×2048 pixels for sharp product zoom, and performance specialists recommend keeping files under 200KB in WebP or JPG format. This page pre-configures both automatically."
+        },
+        {
+          "q": "Should I upload WebP or JPG to Shopify?",
+          "a": "Shopify supports uploading WebP directly and serves it cleanly across modern browsers. If you also syndicate images to external feeds, switch output to JPG."
+        },
+        {
+          "q": "Does KiloSnap need access to my Shopify store admin?",
+          "a": "No store connection, API permissions, or app installation needed. Optimize locally, download the ZIP, and drag straight into Shopify."
+        }
+      ]
+    },
+    {
+      "slug": "etsy-image-compressor",
+      "path": "/etsy-image-compressor",
+      "priority": "0.9",
+      "category": "Converters & Bulk",
+      "nav_label": "Etsy Photo Compressor",
+      "title": "Etsy Listing Photo Compressor — Crisp 2000px JPGs Under 300KB | KiloSnap",
+      "meta_description": "Compress Etsy product photos and iPhone HEIC craft shots to Etsy-recommended 2000px JPGs under 300KB. 100% local batch processing for Etsy sellers.",
+      "badge": "Built for Etsy Sellers • Etsy-Compliant JPG Output",
+      "h1": "Etsy Photo Compressor & HEIC Converter for Shop Owners",
+      "subtitle": "Turn raw iPhone HEIC and DSLR craft photos into fast-loading, Etsy-compliant 2000px JPG listings under 300KB—batch processed privately on your device.",
+      "drop_hint": "Drop Etsy listing photos (JPG, PNG, HEIC) for crisp 2000px JPG export",
+      "preset": {
+        "mode": "exact_kb",
+        "target_kb": 300,
+        "quality": 86,
+        "output_format": "jpg",
+        "bg_color": "#FFFFFF",
+        "max_width": 2000
+      },
+      "highlights": [
+        "Etsy's 2000px Sweet Spot: Automatically fits Etsy's recommended 2000px display clarity.",
+        "Direct iPhone HEIC Support: Shoot handmade items on iPhone, drop HEICs in, get instant Etsy-ready JPGs.",
+        "Optional Watermark & Rename: Open More Tools to stamp your shop name or sequentially name listing shots."
+      ],
+      "use_case_heading": "Faster Etsy Listings Mean Higher Mobile Add-to-Cart Rates",
+      "use_case_body": "Etsy recommends listing photos at least 2000 pixels wide while keeping file sizes well under 1MB so uploads never stall and mobile shoppers browse all 10 photos smoothly. KiloSnap lets Etsy sellers batch convert iPhone HEIC photos and oversized PNG mockups into crisp 2000px JPGs capped at 300KB locally.",
+      "faqs": [
+        {
+          "q": "Does Etsy accept WebP or HEIC files directly?",
+          "a": "Etsy strongly favors JPG, PNG, or GIF for listing photos and does not reliably accept raw Apple HEIC uploads. This page automatically converts HEIC and WebP straight into Etsy-ready JPGs."
+        },
+        {
+          "q": "Will compressing to 300KB hurt the detail of handmade jewelry or prints?",
+          "a": "No. At 2000px max width and 300KB target weight, KiloSnap's binary search maintains high JPG quality (typically 84–90%), preserving intricate textures."
+        },
+        {
+          "q": "Can I batch process all 10 photos for a new Etsy listing for free?",
+          "a": "Yes! Etsy allows up to 10 photos per listing, matching KiloSnap's Free 10-image batch limit perfectly."
+        }
+      ]
+    }
+  ]
+}

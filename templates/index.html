@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.meta_description }}" />
+  <link rel="canonical" href="{{ canonical_url }}" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{ site.name }}" />
+  <meta property="og:title" content="{{ page.title }}" />
+  <meta property="og:description" content="{{ page.meta_description }}" />
+  <meta property="og:url" content="{{ canonical_url }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ page.title }}" />
+  <meta name="twitter:description" content="{{ page.meta_description }}" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Cpath d='M20 20h8v24h-8zM30 32l12-12h9L38 32l13 12h-9z' fill='%23fff'/%3E%3C/svg%3E" />
+
+  <!-- Dual JSON-LD: SoftwareApplication + FAQPage -->
+  <script type="application/ld+json">{{ json_ld | safe }}</script>
+
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-soft: #fafafc;
+      --text: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-muted: #86868b;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.09);
+      --green: #1d8a4e;
+      --green-bg: #eaf7ef;
+      --amber: #b25e09;
+      --amber-bg: #fff5e6;
+      --red: #d70015;
+      --red-bg: #ffebee;
+      --radius-lg: 24px;
+      --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.18);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background:
+        radial-gradient(1000px 420px at 50% -120px, rgba(0, 113, 227, 0.07), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: inherit; }
+
+    /* Top Glass Header */
+    .ks-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 245, 247, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .ks-nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .ks-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .ks-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #1d1d1f, #3a3a3d);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.04em;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+    .ks-brand-name { font-size: 17px; font-weight: 700; letter-spacing: -0.025em; }
+    .ks-privacy-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .ks-pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    .ks-nav-links { display: flex; align-items: center; gap: 4px; }
+    .ks-nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .ks-nav-link:hover, .ks-nav-link.active { color: var(--text); background: rgba(0, 0, 0, 0.05); }
+    @media (max-width: 860px) {
+      .ks-nav-links { display: none; }
+      .ks-privacy-tag { display: none; }
+    }
+
+    /* Buttons */
+    .ks-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .ks-btn-primary { background: var(--accent); color: #fff; }
+    .ks-btn-primary:hover { background: var(--accent-hover); transform: translateY(-0.5px); }
+    .ks-btn-dark { background: #1d1d1f; color: #fff; }
+    .ks-btn-dark:hover { background: #333336; }
+    .ks-btn-ghost { background: #fff; color: var(--text); border-color: var(--border-strong); }
+    .ks-btn-ghost:hover { background: #f0f0f3; }
+    .ks-btn-sm { padding: 7px 14px; font-size: 13px; }
+    .ks-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .ks-pro-active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1d1d1f, #35353a);
+      color: #f5d78e;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-family: var(--mono);
+    }
+
+    /* Main Container */
+    .ks-main { max-width: 980px; margin: 0 auto; padding: 30px 20px 72px; }
+
+    /* Hero */
+    .ks-hero { text-align: center; max-width: 760px; margin: 0 auto 24px; }
+    .ks-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .ks-hero h1 {
+      font-size: clamp(27px, 4.3vw, 43px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .ks-hero p {
+      font-size: clamp(15px, 1.8vw, 17px);
+      color: var(--text-secondary);
+      line-height: 1.55;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    /* Workbench Glass Card */
+    .ks-workbench {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Primary Single-Row Controls Bar */
+    .ks-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 13px 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .ks-controls-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+    }
+    .ks-ctrl-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ks-ctrl-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+
+    .ks-seg {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.055);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+    .ks-seg button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .ks-seg button.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .ks-pro-mini {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #1d1d1f;
+      color: #f5d78e;
+      letter-spacing: 0.02em;
+    }
+
+    .ks-kb-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0 10px 0 0;
+      overflow: hidden;
+    }
+    .ks-kb-input-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+    }
+    .ks-kb-input-wrap input {
+      width: 68px;
+      border: none;
+      outline: none;
+      padding: 6px 5px 6px 10px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .ks-kb-unit { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); }
+
+    .ks-chips { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+    .ks-chip {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .ks-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .ks-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .ks-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .ks-more-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ks-more-btn.active { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+    .ks-more-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .ks-more-btn.active .ks-more-badge { background: rgba(255, 255, 255, 0.2); color: #fff; }
+
+    /* Collapsible More Tools Drawer */
+    .ks-drawer {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      animation: ksFadeIn 0.16s ease-out;
+    }
+    @keyframes ksFadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ks-drawer-tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .ks-drawer-tab {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .ks-drawer-tab:hover { background: #f0f0f3; color: var(--text); }
+    .ks-drawer-tab.active { background: var(--accent-soft); color: var(--accent); }
+
+    .ks-drawer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+    }
+    .ks-text-input {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      background: #fff;
+    }
+    .ks-text-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12); }
+
+    .ks-select {
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+    .ks-slider { width: 105px; accent-color: var(--accent); cursor: pointer; }
+
+    .ks-privacy-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-top: 12px;
+    }
+
+    /* Dropzone */
+    .ks-dropzone {
+      border: 2px dashed rgba(0, 0, 0, 0.14);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #fafafc 100%);
+      padding: 38px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+      outline: none;
+    }
+    .ks-dropzone:hover, .ks-dropzone:focus-visible { border-color: var(--accent); background: #f7fbff; }
+    .ks-dropzone.dragover { border-color: var(--accent); background: #eef6ff; transform: scale(0.995); }
+    .ks-drop-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .ks-drop-title { font-size: 17.5px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); margin-bottom: 6px; }
+    .ks-drop-sub { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 15px; }
+    .ks-drop-pills { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; }
+    .ks-fmt-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #f0f0f3;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .ks-limit-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .ks-limit-pill.is-pro { background: var(--green-bg); color: var(--green); border-color: rgba(29, 138, 78, 0.25); }
+
+    /* Queue & Progress Section */
+    .ks-queue-section { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .ks-progress-track { width: 100%; height: 5px; background: rgba(0, 0, 0, 0.06); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .ks-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #34c759); border-radius: 999px; transition: width 0.22s ease; }
+    .ks-batch-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .ks-batch-summary { font-size: 13.5px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .ks-batch-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .ks-queue-list { display: flex; flex-direction: column; gap: 8px; max-height: 460px; overflow-y: auto; padding-right: 2px; }
+    .ks-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+    .ks-item:hover { border-color: var(--border-strong); }
+    .ks-item-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .ks-order-btns { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+    .ks-page-num { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--text-muted); width: 22px; text-align: center; }
+    .ks-mini-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-size: 11px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .ks-mini-btn:hover:not(:disabled) { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .ks-mini-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .ks-thumb { width: 46px; height: 46px; border-radius: 9px; object-fit: cover; background: #f0f0f3; border: 1px solid var(--border); flex-shrink: 0; }
+    .ks-thumb-ph { display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .ks-item-meta { min-width: 0; flex: 1; }
+    .ks-item-name { font-size: 13.5px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ks-item-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+    .ks-arrow { color: var(--text-muted); }
+    .ks-size-out { color: var(--text); }
+    .ks-dot-sep { color: var(--border-strong); }
+    .ks-shield-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .ks-shield-tag.is-gps { background: #dcfce7; color: #15803d; }
+
+    .ks-item-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .ks-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ks-pill-green { background: var(--green-bg); color: var(--green); }
+    .ks-pill-blue { background: var(--accent-soft); color: var(--accent); }
+    .ks-pill-red { background: var(--red-bg); color: var(--red); }
+    .ks-pill-muted { background: #efeff2; color: var(--text-secondary); }
+
+    .ks-icon-btn {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .ks-icon-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .ks-remove-btn { width: 26px; height: 26px; border-radius: 8px; border: none; background: transparent; color: var(--text-muted); font-size: 18px; line-height: 1; cursor: pointer; }
+    .ks-remove-btn:hover { background: #f0f0f3; color: var(--text); }
+
+    .ks-spin { width: 10px; height: 10px; border: 2px solid rgba(0, 113, 227, 0.25); border-top-color: var(--accent); border-radius: 50%; animation: ksSpin 0.65s linear infinite; }
+    @keyframes ksSpin { to { transform: rotate(360deg); } }
+
+    /* Highlights, Editorial & FAQ */
+    .ks-highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+    @media (max-width: 760px) { .ks-highlights { grid-template-columns: 1fr; } }
+    .ks-hi-card { background: rgba(255, 255, 255, 0.78); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px; font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+    .ks-hi-card strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 14px; }
+
+    .ks-editorial { margin-top: 34px; background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 26px 28px; }
+    .ks-editorial h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .ks-editorial p { font-size: 15px; color: var(--text-secondary); line-height: 1.68; }
+
+    .ks-faq-section { margin-top: 30px; }
+    .ks-faq-section h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .ks-faq-item { background: #fff; border: 1px solid var(--border); border-radius: 15px; margin-bottom: 10px; overflow: hidden; }
+    .ks-faq-item summary { list-style: none; padding: 16px 20px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ks-faq-item summary::-webkit-details-marker { display: none; }
+    .ks-faq-item summary::after { content: "+"; font-size: 18px; font-weight: 400; color: var(--text-muted); }
+    .ks-faq-item[open] summary::after { content: "−"; }
+    .ks-faq-body { padding: 0 20px 16px; font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+
+    /* Footer SEO Link Matrix */
+    .ks-footer { margin-top: 56px; border-top: 1px solid var(--border); background: rgba(255, 255, 255, 0.55); padding: 40px 20px 48px; }
+    .ks-footer-inner { max-width: 980px; margin: 0 auto; }
+    .ks-footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 28px; }
+    @media (max-width: 680px) { .ks-footer-grid { grid-template-columns: 1fr; } }
+    .ks-footer-col h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 10px; }
+    .ks-footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .ks-footer-col a { font-size: 13.5px; color: var(--text-secondary); text-decoration: none; }
+    .ks-footer-col a:hover { color: var(--accent); }
+    .ks-footer-bottom { padding-top: 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--text-muted); }
+
+    /* Pro Modal */
+    .ks-modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(29, 29, 31, 0.48); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .ks-modal { width: 100%; max-width: 455px; background: #fff; border-radius: 24px; padding: 28px; box-shadow: var(--shadow-modal); position: relative; animation: ksModalIn 0.18s ease-out; }
+    @keyframes ksModalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .ks-modal-close { position: absolute; top: 16px; right: 16px; width: 30px; height: 30px; border-radius: 50%; border: none; background: #f0f0f3; color: var(--text-secondary); font-size: 18px; cursor: pointer; }
+    .ks-modal-close:hover { background: #e5e5ea; color: var(--text); }
+    .ks-modal-tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .ks-modal h2 { font-size: 23px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.22; margin-bottom: 8px; }
+    .ks-modal-ctx { background: var(--amber-bg); border: 1px solid rgba(178, 94, 9, 0.22); color: #7c4106; font-size: 13px; padding: 10px 12px; border-radius: 12px; margin-bottom: 14px; line-height: 1.48; }
+    .ks-perks { list-style: none; display: flex; flex-direction: column; gap: 7px; margin: 14px 0 18px; font-size: 13.5px; color: var(--text-secondary); }
+    .ks-perks li::before { content: "✓"; color: var(--green); font-weight: 700; margin-right: 8px; }
+    .ks-divider { display: flex; align-items: center; gap: 10px; margin: 18px 0 14px; font-size: 12px; color: var(--text-muted); }
+    .ks-divider::before, .ks-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .ks-key-row { display: flex; gap: 8px; }
+    .ks-key-input { flex: 1; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 11px; font-family: var(--mono); font-size: 13px; text-transform: uppercase; outline: none; }
+    .ks-key-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14); }
+    .ks-err-text { color: var(--red); font-size: 12.5px; margin-top: 8px; min-height: 18px; }
+
+    /* Toast */
+    .ks-toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 14px); background: rgba(29, 29, 31, 0.94); color: #fff; padding: 11px 18px; border-radius: 999px; font-size: 13px; font-weight: 500; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22); opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 95; white-space: nowrap; }
+    .ks-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="ks-nav">
+    <div class="ks-nav-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="/" class="ks-brand">
+          <span class="ks-logo">KS</span>
+          <span class="ks-brand-name">{{ site.name }}</span>
+        </a>
+        <span class="ks-privacy-tag"><span class="ks-pulse"></span>100% Local · Zero Uploads</span>
+      </div>
+
+      <div class="ks-nav-links">
+        <a href="/compress-image-to-100kb" class="ks-nav-link {% if page.path == '/compress-image-to-100kb' %}active{% endif %}">100KB</a>
+        <a href="/passport-photo-resizer" class="ks-nav-link {% if page.path == '/passport-photo-resizer' %}active{% endif %}">Passport</a>
+        <a href="/jpg-to-pdf" class="ks-nav-link {% if page.path == '/jpg-to-pdf' %}active{% endif %}">Merge PDF</a>
+        <a href="/heic-to-jpg" class="ks-nav-link {% if page.path == '/heic-to-jpg' %}active{% endif %}">HEIC</a>
+        <a href="/remove-exif-metadata" class="ks-nav-link {% if page.path == '/remove-exif-metadata' %}active{% endif %}">Strip GPS</a>
+        <a href="/add-watermark-to-photos-bulk" class="ks-nav-link {% if page.path == '/add-watermark-to-photos-bulk' %}active{% endif %}">Watermark</a>
+      </div>
+
+      <button id="ksNavProBtn" class="ks-btn ks-btn-dark ks-btn-sm" type="button">
+        Unlock Pro ${{ site.price_usd }}
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="ks-main">
+    <header class="ks-hero">
+      <div class="ks-badge">{{ page.badge }}</div>
+      <h1>{{ page.h1 }}</h1>
+      <p>{{ page.subtitle }}</p>
+    </header>
+
+    <!-- Apple-Style Universal Local Workbench -->
+    <section class="ks-workbench" aria-label="Image Compression & Conversion Workbench">
+      <!-- Primary Minimalist Controls Bar -->
+      <div class="ks-controls">
+        <div class="ks-controls-left">
+          <div id="ksModeGroup" class="ks-ctrl-group">
+            <span class="ks-ctrl-label">Mode</span>
+            <div class="ks-seg" role="group" aria-label="Compression Mode">
+              <button type="button" data-mode-btn="exact_kb" class="active">Exact KB</button>
+              <button type="button" data-mode-btn="quality">Quality %</button>
+            </div>
+          </div>
+
+          <!-- Exact KB -->
+          <div id="ksExactGroup" class="ks-ctrl-group">
+            <div class="ks-kb-input-wrap">
+              <input id="ksTargetKb" type="number" min="10" max="5000" step="5" value="150" aria-label="Target KB" />
+              <span class="ks-kb-unit">KB</span>
+            </div>
+            <div class="ks-chips">
+              <button type="button" class="ks-chip" data-kb-chip="50">50KB</button>
+              <button type="button" class="ks-chip" data-kb-chip="100">100KB</button>
+              <button type="button" class="ks-chip" data-kb-chip="200">200KB</button>
+              <button type="button" class="ks-chip" data-kb-chip="500">500KB</button>
+            </div>
+          </div>
+
+          <!-- Quality Slider -->
+          <div id="ksQualityGroup" class="ks-ctrl-group hidden">
+            <input id="ksQualitySlider" class="ks-slider" type="range" min="15" max="95" value="85" aria-label="Quality percentage" />
+            <span id="ksQualityVal" class="ks-ctrl-label" style="font-family:var(--mono);color:var(--text);">85%</span>
+          </div>
+
+          <!-- Lossless PNG Hint (replaces Mode/KB when PNG is selected) -->
+          <div id="ksLosslessHint" class="ks-ctrl-group hidden">
+            <span class="ks-pill ks-pill-blue">Lossless PNG · Original Quality &amp; Alpha</span>
+          </div>
+
+          <!-- Output Format: JPG | WebP | PNG | PDF -->
+          <div class="ks-ctrl-group">
+            <span class="ks-ctrl-label">Output</span>
+            <div class="ks-seg" role="group" aria-label="Output Format">
+              <button type="button" data-fmt-btn="jpg" class="active">JPG</button>
+              <button type="button" data-fmt-btn="webp">WebP</button>
+              <button type="button" data-fmt-btn="png">PNG</button>
+              <button type="button" data-fmt-btn="pdf">PDF</button>
+            </div>
+          </div>
+
+          <!-- PNG Fill (JPG/PDF) or Alpha Hint (WebP) -->
+          <div id="ksBgGroup" class="ks-ctrl-group">
+            <span class="ks-ctrl-label">Fill</span>
+            <div class="ks-seg" role="group" aria-label="Background fill">
+              <button type="button" data-bg-btn="#FFFFFF" class="active">White</button>
+              <button type="button" data-bg-btn="#000000">Black</button>
+            </div>
+          </div>
+          <div id="ksAlphaHint" class="ks-ctrl-group hidden">
+            <span class="ks-pill ks-pill-green">Alpha Kept</span>
+          </div>
+        </div>
+
+        <!-- Progressive Disclosure Toggle -->
+        <button id="ksMoreToolsBtn" class="ks-more-btn" type="button">
+          <span>+ More Tools</span>
+          <span id="ksMoreActiveBadge" class="ks-more-badge hidden"></span>
+        </button>
+      </div>
+
+      <!-- Collapsible "More Tools" Drawer (Default Hidden unless preset opens it) -->
+      <div id="ksMoreDrawer" class="ks-drawer hidden">
+        <div class="ks-drawer-tabs" role="tablist">
+          <button type="button" class="ks-drawer-tab active" data-drawer-tab="resize">Resize &amp; Crop</button>
+          <button type="button" class="ks-drawer-tab" data-drawer-tab="watermark">Watermark</button>
+          <button type="button" class="ks-drawer-tab" data-drawer-tab="rename">Rename &amp; Privacy</button>
+        </div>
+
+        <!-- Tab 1: Resize & Crop -->
+        <div data-drawer-panel="resize">
+          <div class="ks-drawer-row">
+            <div class="ks-ctrl-group">
+              <span class="ks-ctrl-label">Dimensions / Ratio</span>
+              <div class="ks-chips">
+                <button type="button" class="ks-chip active" data-resize-preset="original">Original</button>
+                <button type="button" class="ks-chip" data-resize-preset="600x600">Passport 600×600</button>
+                <button type="button" class="ks-chip" data-resize-preset="1:1">Square 1:1</button>
+                <button type="button" class="ks-chip" data-resize-preset="1080x1350">IG 4:5 (1080×1350)</button>
+                <button type="button" class="ks-chip" data-resize-preset="9:16">Story 9:16</button>
+                <button type="button" class="ks-chip" data-resize-preset="16:9">16:9</button>
+                <button type="button" class="ks-chip" data-resize-preset="custom">Custom W×H</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ks-drawer-row" style="margin-top:12px;">
+            <div id="ksCustomDimsRow" class="ks-ctrl-group hidden">
+              <span class="ks-ctrl-label">Exact px</span>
+              <input id="ksExactW" class="ks-text-input" type="number" min="32" max="8000" placeholder="Width" style="width:84px;font-family:var(--mono);" />
+              <span class="ks-ctrl-label">×</span>
+              <input id="ksExactH" class="ks-text-input" type="number" min="32" max="8000" placeholder="Height" style="width:84px;font-family:var(--mono);" />
+            </div>
+
+            <div class="ks-ctrl-group">
+              <span class="ks-ctrl-label">Framing</span>
+              <div class="ks-seg">
+                <button type="button" data-crop-mode="crop" class="active">Smart Crop</button>
+                <button type="button" data-crop-mode="fit">Fit (Pad)</button>
+              </div>
+            </div>
+
+            <div class="ks-ctrl-group">
+              <label for="ksMaxWidth" class="ks-ctrl-label">Max Width Cap</label>
+              <select id="ksMaxWidth" class="ks-select">
+                <option value="0">No Cap</option>
+                <option value="2048">2048px (Shopify)</option>
+                <option value="2000">2000px (Etsy)</option>
+                <option value="1920">1920px (Full HD)</option>
+                <option value="1200">1200px (Web)</option>
+                <option value="800">800px (Thumb)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Watermark -->
+        <div data-drawer-panel="watermark" class="hidden">
+          <div class="ks-drawer-row">
+            <div class="ks-ctrl-group">
+              <span class="ks-ctrl-label">Style</span>
+              <div class="ks-seg">
+                <button type="button" data-wm-mode="off" class="active">Off</button>
+                <button type="button" data-wm-mode="corner">Corner Text</button>
+                <button type="button" data-wm-mode="tiled">Tiled Diagonal <span class="ks-pro-mini">PRO</span></button>
+                <button type="button" data-wm-mode="logo">Logo PNG <span class="ks-pro-mini">PRO</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="ksWmControls" class="ks-drawer-row hidden" style="margin-top:12px;">
+            <div id="ksWmTextWrap" class="ks-ctrl-group">
+              <span class="ks-ctrl-label">Text</span>
+              <input id="ksWmText" class="ks-text-input" type="text" maxlength="60" placeholder="© Your Brand" style="width:180px;" />
+            </div>
+
+            <div id="ksWmLogoWrap" class="ks-ctrl-group hidden">
+              <label class="ks-btn ks-btn-ghost ks-btn-sm" style="cursor:pointer;">
+                Choose Transparent PNG
+                <input id="ksWmLogoInput" type="file" accept="image/png,image/webp" class="hidden" />
+              </label>
+              <span id="ksWmLogoLabel" class="ks-ctrl-label">No logo selected</span>
+            </div>
+
+            <div class="ks-ctrl-group">
+              <span class="ks-ctrl-label">Opacity</span>
+              <input id="ksWmOpacity" class="ks-slider" type="range" min="10" max="90" value="35" />
+              <span id="ksWmOpacityVal" class="ks-ctrl-label" style="font-family:var(--mono);">35%</span>
+            </div>
+
+            <div class="ks-ctrl-group">
+              <span class="ks-ctrl-label">Size</span>
+              <input id="ksWmScale" class="ks-slider" type="range" min="12" max="45" value="24" />
+              <span id="ksWmScaleVal" class="ks-ctrl-label" style="font-family:var(--mono);">24%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Rename & Privacy -->
+        <div data-drawer-panel="rename" class="hidden">
+          <div class="ks-drawer-row">
+            <label class="ks-ctrl-group" style="cursor:pointer;">
+              <input id="ksRenameToggle" type="checkbox" style="width:16px;height:16px;accent-color:var(--accent);" />
+              <span class="ks-ctrl-label" style="color:var(--text);">Enable Batch Sequential Renaming</span>
+              <span class="ks-pro-mini">PRO</span>
+            </label>
+
+            <div id="ksRenameInputs" class="ks-drawer-row hidden">
+              <div class="ks-ctrl-group">
+                <span class="ks-ctrl-label">Prefix</span>
+                <input id="ksRenamePrefix" class="ks-text-input" type="text" maxlength="40" value="Photo-" style="width:130px;font-family:var(--mono);" />
+              </div>
+              <div class="ks-ctrl-group">
+                <span class="ks-ctrl-label">Start #</span>
+                <input id="ksRenameStart" class="ks-text-input" type="number" min="0" max="9999" value="1" style="width:72px;font-family:var(--mono);" />
+              </div>
+              <div class="ks-ctrl-group">
+                <span class="ks-ctrl-label">Digits</span>
+                <select id="ksRenamePad" class="ks-select">
+                  <option value="2">01</option>
+                  <option value="3" selected>001</option>
+                  <option value="4">0001</option>
+                </select>
+              </div>
+              <span id="ksRenamePreview" class="ks-ctrl-label" style="font-family:var(--mono);color:var(--accent);">Preview: Photo-001.jpg</span>
+            </div>
+          </div>
+
+          <div class="ks-privacy-box">
+            <span>🛡️</span>
+            <span><strong>EXIF &amp; GPS Privacy Shield Always Active (Free):</strong> Every processed photo automatically strips hidden GPS coordinates, camera serials, and timestamps locally inside your browser.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drag & Drop Upload Zone -->
+      <div id="ksDropzone" class="ks-dropzone" tabindex="0" role="button" aria-label="Drop or select images to process">
+        <input id="ksFileInput" type="file" multiple accept="image/*,.heic,.heif" class="hidden" />
+        <div class="ks-drop-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <div class="ks-drop-title">{{ page.drop_hint }}</div>
+        <div class="ks-drop-sub">Click to browse, drag &amp; drop, or paste (⌘V / Ctrl+V) — 100% browser-local processing</div>
+        <div class="ks-drop-pills">
+          <span class="ks-fmt-tag">JPG</span>
+          <span class="ks-fmt-tag">PNG</span>
+          <span class="ks-fmt-tag">WebP</span>
+          <span class="ks-fmt-tag">Apple HEIC</span>
+          <span class="ks-fmt-tag">PDF Merge</span>
+          <span id="ksDropLimitPill" class="ks-limit-pill">Free: up to {{ free_limit }} images/batch</span>
+        </div>
+      </div>
+
+      <!-- Live Queue & Batch Download Section -->
+      <div id="ksQueueSection" class="ks-queue-section hidden">
+        <div class="ks-progress-track">
+          <div id="ksProgressBar" class="ks-progress-fill"></div>
+        </div>
+        <div class="ks-batch-bar">
+          <div id="ksBatchSummary" class="ks-batch-summary">Preparing...</div>
+          <div class="ks-batch-actions">
+            <button id="ksReprocessBtn" class="ks-btn ks-btn-ghost ks-btn-sm" type="button">Apply Settings</button>
+            <button id="ksClearAllBtn" class="ks-btn ks-btn-ghost ks-btn-sm" type="button">Clear</button>
+            <button id="ksDownloadAllBtn" class="ks-btn ks-btn-primary ks-btn-sm" type="button" disabled>Download All .ZIP</button>
+          </div>
+        </div>
+        <div id="ksQueueList" class="ks-queue-list"></div>
+      </div>
+    </section>
+
+    <!-- Page-Specific Highlights -->
+    {% if page.highlights %}
+    <section class="ks-highlights" aria-label="Key Features">
+      {% for item in page.highlights %}
+        {% set parts = item.split(': ', 1) %}
+        <div class="ks-hi-card">
+          {% if parts|length == 2 %}
+            <strong>{{ parts[0] }}</strong>
+            {{ parts[1] }}
+          {% else %}
+            {{ item }}
+          {% endif %}
+        </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <!-- Page-Specific Editorial Use Case -->
+    {% if page.use_case_heading %}
+    <section class="ks-editorial">
+      <h2>{{ page.use_case_heading }}</h2>
+      <p>{{ page.use_case_body }}</p>
+    </section>
+    {% endif %}
+
+    <!-- Page-Specific FAQ Accordion -->
+    {% if page.faqs %}
+    <section class="ks-faq-section" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      {% for faq in page.faqs %}
+      <details class="ks-faq-item" {% if loop.first %}open{% endif %}>
+        <summary>{{ faq.q }}</summary>
+        <div class="ks-faq-body">{{ faq.a }}</div>
+      </details>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </main>
+
+  <!-- Internal Link SEO Matrix Footer (20 Pages Grouped Cleanly) -->
+  <footer class="ks-footer">
+    <div class="ks-footer-inner">
+      <div class="ks-footer-grid">
+        {% for category, links in footer_groups.items() %}
+        <div class="ks-footer-col">
+          <h3>{{ category }}</h3>
+          <ul>
+            {% for p in links %}
+            <li><a href="{{ p.path }}">{{ p.nav_label }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="ks-footer-bottom">
+        <div><strong>{{ site.name }}</strong> — 100% browser-local image &amp; PDF workbench. Your files never leave your device.</div>
+        <div>Support: <a href="mailto:{{ site.support_email }}" style="text-decoration:underline;">{{ site.support_email }}</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pro Lifetime ($9.90) Unlock & Gumroad License Modal -->
+  <div id="ksProModal" class="ks-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ksModalTitle">
+    <div class="ks-modal">
+      <button id="ksModalCloseBtn" class="ks-modal-close" type="button" aria-label="Close">×</button>
+      <span class="ks-modal-tag">KiloSnap Pro · Lifetime License (No Subscription)</span>
+      <h2 id="ksModalTitle">Unlock All Pro Tools Forever — ${{ site.price_usd }}</h2>
+
+      <div id="ksModalContext" class="ks-modal-ctx hidden"></div>
+
+      <ul class="ks-perks">
+        <li><strong>Unlimited Bulk Batches:</strong> Drop 100+ 4K or HEIC photos at once</li>
+        <li><strong>Unlimited PDF Merging:</strong> Combine 50+ scans or receipts into one PDF</li>
+        <li><strong>Anti-Theft Watermarks:</strong> Full-screen diagonal tile &amp; custom PNG logo</li>
+        <li><strong>Batch Sequential Renaming:</strong> Clean prefix + numbering straight to ZIP</li>
+        <li>One-time <strong>${{ site.price_usd }}</strong> · Works on up to <strong>{{ site.default_max_devices }} devices</strong> forever</li>
+      </ul>
+
+      <a href="{{ gumroad_buy_url or 'https://howler37034.gumroad.com/l/kilosnap-pro' }}" target="_blank" rel="noopener noreferrer" class="ks-btn ks-btn-primary" style="width:100%;padding:12px 18px;">
+        Get Lifetime Key on Gumroad — ${{ site.price_usd }} ↗
+      </a>
+
+      <button id="ksProcessFreeLimitBtn" class="ks-btn ks-btn-ghost ks-btn-sm hidden" type="button" style="width:100%;margin-top:8px;">
+        Continue with Free limit instead
+      </button>
+
+      <div class="ks-divider">Already purchased? Paste your license key</div>
+
+      <form id="ksLicenseForm">
+        <div class="ks-key-row">
+          <input id="ksLicenseInput" class="ks-key-input" type="text" placeholder="Paste Gumroad or KS-XXXX key" autocomplete="off" spellcheck="false" required />
+          <button id="ksActivateBtn" class="ks-btn ks-btn-dark ks-btn-sm" type="submit">Activate Key</button>
+        </div>
+        <div id="ksLicenseError" class="ks-err-text"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="ksToast" class="ks-toast" role="status" aria-live="polite"></div>
+
+  <!-- Server-Injected Page Preset & License Context -->
+  <script>
+    window.KILOSNAP_CONFIG = {
+      preset: {{ preset_json | safe }},
+      freeLimit: {{ free_limit }},
+      freePdfLimit: {{ site.free_pdf_limit | default(5) }},
+      priceUsd: {{ site.price_usd | tojson }},
+      proActive: {{ pro_active | tojson }},
+      licenseMasked: {{ license_masked | tojson }}
+    };
+  </script>
+  <script src="/static/kilosnap-engine.js" defer></script>
+</body>
+</html>
